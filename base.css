@@ -2080,24 +2080,13 @@ img {
 }
 
 /* --- Animations --- */
-.animate-fade-up {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.animate-fade-up.in-view {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.animate-fade-in {
-    opacity: 0;
-    transition: opacity 1s ease;
-}
-
-.animate-fade-in.in-view {
-    opacity: 1;
+/* Nada nasce escondido: so esconde (para depois surgir) quando o <html> tem a classe "js", que sai
+   sozinha se o site.js falhar ou demorar (ver dados/partes/estilos.html). */
+.animate-fade-up { transition: opacity 0.6s ease, transform 0.6s ease; }
+.animate-fade-in { transition: opacity 0.6s ease; }
+@media (prefers-reduced-motion: no-preference) {
+    .js .animate-fade-up:not(.in-view) { opacity: 0; transform: translateY(24px); }
+    .js .animate-fade-in:not(.in-view) { opacity: 0; }
 }
 
 /* =========================================
@@ -2369,21 +2358,15 @@ img {
 
 /* Transitions for image fade reveal */
 .product-image img,
-.hero-image,
 .about-image,
 .product-detail-img {
-    opacity: 0;
     transition: opacity 0.52s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-.product-image img.loaded,
-.hero-image.loaded,
-.about-image.loaded {
-    opacity: 1;
-}
-
-.product-detail-img.loaded {
-    opacity: 1;
+.js .product-image img:not(.loaded),
+.js .about-image:not(.loaded),
+.js .product-detail-img:not(.loaded) {
+    opacity: 0;
 }
 
 /* Ensure brightness transition is smooth on hover for details page */

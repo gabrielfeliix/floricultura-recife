@@ -2,16 +2,18 @@
 // v9: fixes "not found" on back-navigation caused by caching Vercel cleanUrls
 // redirects (/index.html -> /) and replaying them
 // to navigation requests, which browsers reject outright.
+// v16: styles.css and script.js became base.css and site.js. The v9 worker, still installed on phones that
+// knew the old site, ignores ?v= and answered the new page with its old copies. Only a new path gets past it.
 // v11: visual.css and the hero redesign.
 // v10: one static page per product (/buque-romance) replaces /produto?id=.
-const CACHE_NAME = 'floricultura-recife-v15';
+const CACHE_NAME = 'floricultura-recife-v16';
 
 // Only clean URLs here. Never list *.html: with cleanUrls enabled on Vercel
 // those 308-redirect, and a cached redirected response breaks navigations.
 const PRECACHE_ASSETS = [
   '/',
-  '/styles.css',
-  '/script.js',
+  '/base.css',
+  '/site.js',
   '/conteudo.css',
   '/visual.css',
   '/images/logo.png',

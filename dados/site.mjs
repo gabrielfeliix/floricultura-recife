@@ -4,7 +4,7 @@ export const loja = {
   nome: 'Floricultura Recife',
   site: 'https://www.floriculturarecife.shop',
   barraFinal: false,
-  versao: '2.5.0', homeEmColunas: true,
+  versao: '2.6.0', homeEmColunas: true,
   idLoja: '#loja',
   // O wa.me só reconhece a loja sem o nono dígito (testado em 30/12/2026); o telefone escrito leva o 9.
   whatsapp: '558188325204',

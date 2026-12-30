@@ -142,8 +142,7 @@ ${corpo}
 
 ${rodape()}
 
-    <script src="/script.js?v=${loja.versao}"></script>
-</body>
+${parte('estilos').includes('<script defer') ? '' : `    <script src="/script.js?v=${loja.versao}"></script>\n`}</body>
 
 </html>`;
 
@@ -357,7 +356,7 @@ ${home.sobre.caminho.map(([d, nome, texto], i) => `                    <li class
                 <div class="duvidas">
                     <div class="duvidas-titulo">
                         <h2 class="section-title">Perguntas frequentes</h2>
-                        <div class="rosa-frases" data-video="/images/rosa-de-frases.mp4?v=${loja.versao}" data-foto="/images/rosa-de-frases.webp?v=${loja.versao}" role="img" aria-label="Rosa vermelha formada por frases de cartão, como te amo, parabéns e com carinho"><noscript><img src="/images/rosa-de-frases.webp?v=${loja.versao}" alt="" width="640" height="992" loading="lazy"></noscript></div>
+                        <div class="rosa-frases" data-video="/images/rosa-de-frases.mp4" role="img" aria-label="Rosa vermelha formada por frases de cartão, como te amo, parabéns e com carinho"><img src="/images/rosa-de-frases.webp" alt="" width="640" height="992" decoding="async"></div>
                     </div>
                     ${faqHtml(home.faq)}
                 </div>
@@ -439,7 +438,7 @@ idx = bloco(idx, 'perguntas', secaoHome);
 if (avaliacoes) idx = bloco(idx, 'depoimentos', secaoDepoimentos);
 if (idx.includes('<!-- gerado:etiqueta -->')) idx = bloco(idx, 'etiqueta', `                <a class="etiqueta" href="#depoimentos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.200l2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.400l-6.100 3.400 1.400-6.800L2.200 9.300l6.900-.8z"/></svg><span><strong><span data-total>${avaliacoes.total}</span> avaliações</strong> no Google</span></a>`);
 idx = bloco(idx, 'rodape', rodape());
-idx = idx.replace(/((?:styles|conteudo|visual)\.css|script\.js)\?v=[\d.]+/g, `$1?v=${loja.versao}`);
+idx = idx.replace(/((?:base|styles|conteudo|visual)\.css|(?:site|script)\.js)\?v=[\d.]+/g, `$1?v=${loja.versao}`);
 gravar('index.html', idx);
 registrar('', [`${loja.site}/images/${loja.imagemPrincipal}`]);
 

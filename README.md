@@ -41,6 +41,10 @@ Avisa Bing e outros buscadores das páginas que mudaram desde o último envio (n
 
 Suba `versao` em `dados/site.mjs`, gere de novo e suba o `CACHE_NAME` do `sw.js`. Sem isso, quem já visitou continua com o arquivo antigo.
 
+Os arquivos são `base.css`, `conteudo.css`, `visual.css` e `site.js`. **Não volte aos nomes `styles.css` e `script.js`:** o `sw.js` do site antigo (v9) continua instalado em celulares que já tinham entrado no site, ignora o `?v=` e entrega as cópias antigas desses dois nomes. Foi o que deixou a página sem animações e com as setas paradas em 30/12/2026.
+
+Nada pode depender do JavaScript para aparecer. Só se esconde algo com a regra começando por `.js`, classe que o `estilos.html` coloca no `<html>` e tira se o `site.js` falhar ou passar de 4 s.
+
 ## Endereços antigos
 
 Os produtos eram `/produto?id=...`, todos com o mesmo HTML. O `vercel.json` redireciona cada um para a página nova. Não remova esses redirecionamentos: há links antigos em buscadores e conversas de WhatsApp.
@@ -63,10 +67,10 @@ Passou da cota ou deu erro, o site volta a mostrar as avaliações do HTML. O Go
 
 ## Camada visual
 
-Fica toda em `visual.css` (papel, estampa, letra cursiva, hero, seções), carregada depois de `styles.css` e `conteudo.css`.
+Fica toda em `visual.css` (papel, estampa, letra cursiva, hero, seções), carregada depois de `base.css` e `conteudo.css`.
 
 - **Voltar ao visual anterior:** `git checkout antes-do-visual -- .`, apagar `visual.css` e rodar `node ferramentas/gerar.mjs`. A marca `antes-do-visual` é local, e há uma cópia em `../_versoes/recife-antes-do-visual-2026-12-30`.
-- **Rosa de frases:** `images/rosa-de-frases.mp4` foi feita com o [FORM//FLUX](https://github.com/Sxnjiq/formflux) (licença MIT, Copyright (c) 2026 Sxnjiq). As letras são frases de cartão. De 0 a 10 s ela nasce; de 10 a 18 s é a volta, que termina no quadro em que começou; o resto repete o início da volta, para o `script.js` trocar um vídeo pelo outro com os dois no mesmo quadro. Para refazer: `python rosa.py PASTA_DO_FORMFLUX trecho vinho saida.mkv 0 540` e juntar os quadros 300 a 341 no fim com o ffmpeg (quadros-chave em 0, 10 e 18 s).
+- **Rosa de frases:** `images/rosa-de-frases.mp4` foi feita com o [FORM//FLUX](https://github.com/Sxnjiq/formflux) (licença MIT, Copyright (c) 2026 Sxnjiq). As letras são frases de cartão. De 0 a 10 s ela nasce; de 10 a 18 s é a volta, que termina no quadro em que começou; o resto repete o início da volta, para o `site.js` trocar um vídeo pelo outro com os dois no mesmo quadro. Para refazer: `python rosa.py PASTA_DO_FORMFLUX trecho vinho saida.mkv 0 540` e juntar os quadros 300 a 341 no fim com o ffmpeg (quadros-chave em 0, 10 e 18 s).
 - **Caminho da loja até a porta:** os desenhos ficam em `dados/partes/caminho.html` e os textos em `home.sobre.caminho`, no `dados/site.mjs`.
 - **Letra F:** a cursiva é a Alex Brush, mas o F vem da Allura (o da Alex Brush parece um H).
 

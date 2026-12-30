@@ -3,7 +3,13 @@
  * Scroll Animations using Intersection Observer
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+// Cada parte roda separada: se uma falhar, as outras continuam e nada fica escondido (sem a classe
+// "js" no <html>, o CSS mostra tudo pronto).
+function tentar(parte) {
+    try { parte(); } catch (e) { console.error(e); document.documentElement.classList.remove('js'); }
+}
+
+document.addEventListener('DOMContentLoaded', () => tentar(() => {
     
     // Select all elements that should be animated
     const animatedElements = document.querySelectorAll('.animate-fade-up, .animate-fade-in');
@@ -11,8 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Options for the Intersection Observer
     const observerOptions = {
         root: null, // use the viewport as root
-        rootMargin: '0px 0px -50px 0px', // trigger slightly before the element comes into view
-        threshold: 0.1 // trigger when 10% of the element is visible
+        rootMargin: '0px 0px 60px 0px', // comeca um pouco antes de entrar na tela, para ninguem ver o vazio
+        threshold: 0
     };
     
     // Create the Intersection Observer
@@ -67,27 +73,6 @@ document.addEventListener('DOMContentLoaded', () => {
             slider.scrollLeft = scrollLeft - walk;
         });
 
-        // Passa um cartao a cada 4 s, so com a secao na tela. No fim, volta cartao por cartao, sem salto.
-        const calmo = matchMedia('(prefers-reduced-motion: reduce)');
-        let lado = 1, espera = 0, naTela = false;
-        const passar = (ms = 4000) => {
-            clearTimeout(espera);
-            if (!naTela || calmo.matches) return;
-            espera = setTimeout(() => {
-                const fim = slider.scrollWidth - slider.clientWidth;
-                if (slider.scrollLeft >= fim - 5) lado = -1;
-                if (slider.scrollLeft <= 5) lado = 1;
-                slider.scrollBy({ left: lado * (slider.firstElementChild.offsetWidth + 24), behavior: 'smooth' });
-                passar();
-            }, ms);
-        };
-        const parar = () => clearTimeout(espera);
-        ['touchstart', 'mousedown', 'mouseenter', 'focusin'].forEach((e) => slider.addEventListener(e, parar, { passive: true }));
-        ['touchend', 'touchcancel', 'mouseup', 'mouseleave', 'focusout'].forEach((e) => slider.addEventListener(e, () => passar(6000), { passive: true }));
-        document.querySelectorAll('.depoimentos-setas .slider-arrow').forEach((b, i) => b.addEventListener('click', () => { lado = i ? 1 : -1; passar(9000); }));
-        if ('IntersectionObserver' in window) {
-            new IntersectionObserver((e) => { naTela = e[e.length - 1].isIntersecting; naTela ? passar() : parar(); }, { threshold: 0.3 }).observe(slider);
-        }
     }
 
     // Products Slider/Carousel (Page-based, hardware accelerated)
@@ -134,12 +119,28 @@ document.addEventListener('DOMContentLoaded', () => {
             if (nextBtn) nextBtn.disabled = currentPage === totalPages - 1;
         };
 
+        // Com o catalogo chegando na tela, a pagina atual e a proxima ja ficam prontas: a seta nao mostra vazio.
+        let perto = false;
+        const preparar = () => {
+            if (!perto) return;
+            pages.slice(currentPage, currentPage + 2).forEach((p) => {
+                p.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });
+                p.querySelectorAll('.animate-fade-up').forEach((c) => { if (p !== pages[currentPage] || currentPage) c.classList.add('in-view'); });
+            });
+        };
+        const chegando = new IntersectionObserver((e) => {
+            if (!e.some((x) => x.isIntersecting)) return;
+            chegando.disconnect(); perto = true; preparar();
+        }, { rootMargin: '500px' });
+        chegando.observe(prodOuter);
+
         const scrollToPage = (pageIndex) => {
             currentPage = Math.max(0, Math.min(pageIndex, totalPages - 1));
             sessionStorage.setItem('productsSliderPage', currentPage);
             prodTrack.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
             prodTrack.style.transform = `translate3d(${-currentPage * 100}%, 0, 0)`;
             updateUI();
+            preparar();
         };
 
         // Arrow click listeners
@@ -279,7 +280,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.style.display = '';
         }
     });
-});
+}));
 
 // Register Service Worker for offline support & offline caching
 if ('serviceWorker' in navigator) {
@@ -291,14 +292,14 @@ if ('serviceWorker' in navigator) {
 }
 
 // Mantem o ano do rodape sempre atual (o HTML ja traz um valor de partida)
-(function () {
+tentar(() => {
     var el = document.getElementById('ano-atual');
     if (el) el.textContent = new Date().getFullYear();
-})();
+});
 
 // Avaliacoes do Google ao vivo: so consulta quando a secao esta chegando na tela.
 // Se a consulta nao estiver configurada ou falhar, ficam as que ja estao no HTML.
-(function () {
+tentar(() => {
     const lista = document.getElementById('avaliacoes-google');
     if (!lista || !('IntersectionObserver' in window)) return;
     const el = (tag, classe, texto) => {
@@ -359,36 +360,35 @@ if ('serviceWorker' in navigator) {
         }).catch(() => {});
     }, { rootMargin: '300px' });
     obs.observe(lista);
-})();
+});
 
 // Desenhos em traco (o caminho da loja ate a porta): crescem quando entram na tela.
-(function () {
+tentar(() => {
     const itens = document.querySelectorAll('[data-cresce]');
     if (!itens.length) return;
-    if (!('IntersectionObserver' in window)) return itens.forEach((e) => e.classList.add('cresceu'));
+    if (!('IntersectionObserver' in window)) return document.documentElement.classList.remove('js');
     const obs = new IntersectionObserver((e) => e.forEach((x) => {
         if (x.isIntersecting) { obs.unobserve(x.target); x.target.classList.add('cresceu'); }
-    }), { threshold: 0.35 });
+    }), { threshold: matchMedia('(max-width: 768px)').matches ? 0.08 : 0.3 });
     itens.forEach((e) => obs.observe(e));
-})();
+});
 
 // Rosa de frases (video feito com o FORM//FLUX, github.com/Sxnjiq/formflux, licenca MIT).
 // Um arquivo so: de 0 a 10 s ela nasce; de 10 a 18 s e a volta, que termina no quadro em que
 // comecou; o resto repete o inicio da volta. Dois videos se revezam: o de baixo entra em sintonia
 // com o de cima durante essa sobra e so entao passa para a frente, com os dois no mesmo quadro.
-(function () {
+tentar(() => {
     const rosa = document.querySelector('.rosa-frases');
     if (!rosa) return;
     const INICIO = 10, VOLTA = 8, FIM = INICIO + VOLTA;
+    // A foto ja esta no HTML. Voltar para ela e so tirar os videos da frente.
     const foto = () => {
-        const i = document.createElement('img');
-        i.src = rosa.dataset.foto; i.alt = ''; i.width = 640; i.height = 992;
-        rosa.replaceChildren(i);
+        rosa.classList.remove('viva', 'nasce');
+        rosa.querySelectorAll('video').forEach((v) => v.remove());
     };
     const economiza = navigator.connection && navigator.connection.saveData;
     if (economiza || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return foto();
 
-    const prazo = new AbortController(); // rede lenta: depois de 7 s olhando para o vazio, entra a foto
     let frente, tras, juntos = 0, visivel = false, pedido = 0, parado = false;
     const desistir = () => { parado = true; cancelAnimationFrame(pedido); foto(); };
     const tocar = (v) => {
@@ -438,32 +438,53 @@ if ('serviceWorker' in navigator) {
         const ritmo = Math.abs(dif) < 0.01 ? 1 : juntos ? 1 + Math.sign(dif) * 0.08 : Math.min(1.6, Math.max(0.6, 1 + dif * 4));
         if (Math.abs(tras.playbackRate - ritmo) > 0.03) tras.playbackRate = ritmo;
     };
+    // Se em 1 s o video nao saiu do lugar, a foto volta; ele so reaparece quando estiver andando.
+    let vigia = 0;
+    const vigiar = () => {
+        clearTimeout(vigia);
+        const t = frente.currentTime;
+        vigia = setTimeout(() => {
+            if (parado || !visivel || document.hidden || frente.currentTime !== t) return;
+            rosa.classList.remove('viva', 'nasce');
+            frente.addEventListener('timeupdate', () => rosa.classList.add('viva'), { once: true });
+        }, 1000);
+    };
     const andar = () => {
-        if (!frente && visivel) setTimeout(() => { if (!frente) prazo.abort(); }, 7000);
         if (!frente || parado) return;
         cancelAnimationFrame(pedido);
-        if (visivel) { if (!frente.ended) tocar(frente); passo(); } else { frente.pause(); tras.pause(); }
+        if (visivel) { if (!frente.ended) tocar(frente); passo(); vigiar(); } else { frente.pause(); tras.pause(); }
     };
     const perto = new IntersectionObserver((e) => {
         if (!e.some((x) => x.isIntersecting)) return;
         perto.disconnect();
-        fetch(rosa.dataset.video, { signal: prazo.signal }).then((r) => { if (!r.ok) throw r; return r.blob(); }).then((b) => {
+        fetch(rosa.dataset.video).then((r) => { if (!r.ok) throw r; return r.blob(); }).then((b) => {
             const src = URL.createObjectURL(b);
             frente = novo(src); tras = novo(src);
             frente.style.zIndex = 1; tras.style.zIndex = 0;
             tras.addEventListener('loadedmetadata', () => { tras.currentTime = INICIO; }, { once: true });
             rosa.append(tras, frente);
+            if (visivel) {
+                // Chegou tarde: a foto ja esta sendo vista. O video comeca no quadro igual ao dela e entra por cima.
+                frente.addEventListener('loadedmetadata', () => { frente.currentTime = INICIO; }, { once: true });
+                frente.addEventListener('timeupdate', function entra() {
+                    if (frente.paused || frente.currentTime <= INICIO) return;
+                    this.removeEventListener('timeupdate', entra);
+                    rosa.classList.add('viva');
+                });
+            } else {
+                rosa.classList.add('viva', 'nasce');
+            }
             andar();
         }).catch(foto);
     }, { rootMargin: '1600px' });
     perto.observe(rosa);
     new IntersectionObserver((e) => { visivel = e[e.length - 1].isIntersecting; andar(); }, { threshold: 0.2 }).observe(rosa);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) andar(); });
-})();
+});
 
 // Acoes sociais no celular: os cartoes passam sozinhos e dao a volta sem pular. Ha uma copia de
 // cada cartao antes e depois dos originais; ao parar numa copia, a lista volta ao original igual.
-(function () {
+tentar(() => {
     const lista = document.querySelector('.social-projects-grid');
     const pontos = document.querySelector('.acoes-pontos');
     if (!lista || !pontos) return;
@@ -520,25 +541,65 @@ if ('serviceWorker' in navigator) {
         esperar(4500);
     }).observe(lista);
     new IntersectionObserver((e) => { visivel = e[e.length - 1].isIntersecting; esperar(4500); }, { threshold: 0.5 }).observe(lista);
-})();
+});
 
-// Setas dos depoimentos
-(function () {
+// Depoimentos: setas, e um cartao a cada 4 s com a secao na tela. No fim, volta cartao por cartao.
+// O destino fica guardado: varios toques seguidos na seta somam, em vez de se perder no meio do caminho.
+tentar(() => {
     const lista = document.getElementById('avaliacoes-google');
     const [antes, depois] = document.querySelectorAll('.depoimentos-setas .slider-arrow');
     if (!lista || !depois) return;
-    const passar = (lado) => {
-        const passo = lista.firstElementChild.offsetWidth + (parseFloat(getComputedStyle(lista).columnGap) || 0);
-        const cabem = Math.max(1, Math.floor(lista.clientWidth / passo));
-        lista.scrollBy({ left: lado * passo * cabem, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-    };
+    const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+    let destino = null, lado = 1, espera = 0, parou = 0, naTela = false;
+    const passo = () => lista.firstElementChild.offsetWidth + (parseFloat(getComputedStyle(lista).columnGap) || 0);
+    const fim = () => lista.scrollWidth - lista.clientWidth;
     const ver = () => {
-        antes.disabled = lista.scrollLeft < 4;
-        depois.disabled = lista.scrollLeft > lista.scrollWidth - lista.clientWidth - 4;
+        const x = destino ?? lista.scrollLeft;
+        antes.disabled = x < 4;
+        depois.disabled = x > fim() - 4;
     };
-    antes.addEventListener('click', () => passar(-1));
-    depois.addEventListener('click', () => passar(1));
-    lista.addEventListener('scroll', ver, { passive: true });
-    addEventListener('resize', ver);
+    const ir = (para, quantos) => {
+        const p = passo(), agora = destino ?? lista.scrollLeft;
+        destino = Math.max(0, Math.min((Math.round(agora / p) + para * quantos) * p, fim()));
+        lista.scrollTo({ left: destino, behavior: calmo.matches ? 'instant' : 'smooth' });
+        ver();
+    };
+    const parar = () => clearTimeout(espera);
+    const passar = (ms = 4000) => {
+        parar();
+        if (!naTela || calmo.matches) return;
+        espera = setTimeout(() => {
+            if (lista.scrollLeft >= fim() - 5) lado = -1;
+            if (lista.scrollLeft <= 5) lado = 1;
+            ir(lado, 1);
+            passar();
+        }, ms);
+    };
+    [antes, depois].forEach((b, i) => b.addEventListener('click', () => {
+        lado = i ? 1 : -1;
+        ir(lado, Math.max(1, Math.floor(lista.clientWidth / passo())));
+        passar(9000);
+    }));
+    lista.addEventListener('scroll', () => {
+        clearTimeout(parou);
+        parou = setTimeout(() => { destino = null; ver(); }, 160);
+    }, { passive: true });
+    ['touchstart', 'mousedown', 'wheel'].forEach((e) => lista.addEventListener(e, () => { destino = null; }, { passive: true }));
+    ['touchstart', 'mousedown', 'mouseenter', 'focusin'].forEach((e) => lista.addEventListener(e, parar, { passive: true }));
+    ['touchend', 'touchcancel', 'mouseup', 'mouseleave', 'focusout'].forEach((e) => lista.addEventListener(e, () => passar(6000), { passive: true }));
+    addEventListener('resize', () => { destino = null; ver(); });
     ver();
-})();
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver((e) => { naTela = e[e.length - 1].isIntersecting; naTela ? passar() : parar(); }, { threshold: 0.3 }).observe(lista);
+    }
+});
+
+// A etiqueta da foto ja nasce no lugar; so depois de tudo carregado ela balanca uma vez.
+tentar(() => {
+    const etiqueta = document.querySelector('.etiqueta');
+    if (!etiqueta) return;
+    const balancar = () => setTimeout(() => etiqueta.classList.add('balanca'), 600);
+    document.readyState === 'complete' ? balancar() : addEventListener('load', balancar);
+});
+
+window.sitePronto = true;

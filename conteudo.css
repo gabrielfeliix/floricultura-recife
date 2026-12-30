@@ -121,9 +121,3 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--clr-primary); 
 @media (prefers-reduced-motion: reduce) {
     .atalhos a, .footer-mapa a { transition: none; }
 }
-
-/* Sem JavaScript, as fotos e seções não esperam a animação de entrada */
-@media (scripting: none) {
-    .product-image img, .hero-image, .about-image, .product-detail-img,
-    .animate-fade-in, .animate-fade-up { opacity: 1 !important; transform: none !important; }
-}

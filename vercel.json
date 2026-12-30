@@ -76,7 +76,7 @@
       ]
     },
     {
-      "source": "/script.js",
+      "source": "/site.js",
       "headers": [
         {
           "key": "Cache-Control",
