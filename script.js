@@ -67,41 +67,27 @@ document.addEventListener('DOMContentLoaded', () => {
             slider.scrollLeft = scrollLeft - walk;
         });
 
-        // Auto scroll interval setup
-        let autoScrollInterval;
-        const startAutoScroll = () => {
-            autoScrollInterval = setInterval(() => {
-                const maxScrollLeft = slider.scrollWidth - slider.clientWidth;
-                if (slider.scrollLeft >= maxScrollLeft - 5) {
-                    // Loop back to start smoothly
-                    slider.scrollTo({ left: 0, behavior: 'smooth' });
-                } else {
-                    // Scroll by the width of one review card (350px) + the gap (24px)
-                    const card = slider.querySelector('.google-review-card');
-                    const cardWidth = card ? card.offsetWidth : 350;
-                    slider.scrollBy({ left: cardWidth + 24, behavior: 'smooth' });
-                }
-            }, 4000);
+        // Passa um cartao a cada 4 s, so com a secao na tela. No fim, volta cartao por cartao, sem salto.
+        const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+        let lado = 1, espera = 0, naTela = false;
+        const passar = (ms = 4000) => {
+            clearTimeout(espera);
+            if (!naTela || calmo.matches) return;
+            espera = setTimeout(() => {
+                const fim = slider.scrollWidth - slider.clientWidth;
+                if (slider.scrollLeft >= fim - 5) lado = -1;
+                if (slider.scrollLeft <= 5) lado = 1;
+                slider.scrollBy({ left: lado * (slider.firstElementChild.offsetWidth + 24), behavior: 'smooth' });
+                passar();
+            }, ms);
         };
-
-        const stopAutoScroll = () => {
-            clearInterval(autoScrollInterval);
-        };
-
-        startAutoScroll();
-
-        // Pause auto scroll on user interactions
-        slider.addEventListener('touchstart', stopAutoScroll, { passive: true });
-        slider.addEventListener('mousedown', stopAutoScroll);
-
-        // Resume auto scroll after interactions end
-        slider.addEventListener('touchend', () => {
-            setTimeout(startAutoScroll, 2000);
-        }, { passive: true });
-
-        slider.addEventListener('mouseup', () => {
-            setTimeout(startAutoScroll, 2000);
-        });
+        const parar = () => clearTimeout(espera);
+        ['touchstart', 'mousedown', 'mouseenter', 'focusin'].forEach((e) => slider.addEventListener(e, parar, { passive: true }));
+        ['touchend', 'touchcancel', 'mouseup', 'mouseleave', 'focusout'].forEach((e) => slider.addEventListener(e, () => passar(6000), { passive: true }));
+        document.querySelectorAll('.depoimentos-setas .slider-arrow').forEach((b, i) => b.addEventListener('click', () => { lado = i ? 1 : -1; passar(9000); }));
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver((e) => { naTela = e[e.length - 1].isIntersecting; naTela ? passar() : parar(); }, { threshold: 0.3 }).observe(slider);
+        }
     }
 
     // Products Slider/Carousel (Page-based, hardware accelerated)
@@ -182,42 +168,14 @@ document.addEventListener('DOMContentLoaded', () => {
             prodTrack.style.transform = `translate3d(${-currentPage * 100}%, 0, 0)`;
         });
 
-        // Captura o clique em links de produto para armazenar o ID específico
-        document.addEventListener('click', (e) => {
-            const link = e.target.closest('a');
-            // Aceita tanto a URL limpa (/produto?id=) quanto o formato antigo (produto.html?id=)
-            if (link && link.getAttribute('href') && /produto(\.html)?\?id=/.test(link.getAttribute('href'))) {
-                try {
-                    const url = new URL(link.href, window.location.href);
-                    const productId = url.searchParams.get('id');
-                    if (productId) {
-                        sessionStorage.setItem('clickedProductId', productId);
-                    }
-                } catch (err) {
-                    const match = link.getAttribute('href').match(/id=([^&]+)/);
-                    if (match && match[1]) {
-                        sessionStorage.setItem('clickedProductId', match[1]);
-                    }
-                }
+        // Guarda o produto clicado (o href do card, ex.: "/buque-romance") para,
+        // ao voltar à home, rolar direto até ele.
+        prodWrapper.addEventListener('click', (e) => {
+            const link = e.target.closest('.product-card a[href]');
+            if (link) {
+                sessionStorage.setItem('clickedProductId', link.getAttribute('href'));
             }
         });
-
-        // Se estivermos na página de detalhes do produto, armazena automaticamente o ID atual
-        // como garantia adicional para qualquer fluxo de retorno ou navegação
-        if (/^\/produto(\.html)?\/?$/.test(window.location.pathname)) {
-            try {
-                const params = new URLSearchParams(window.location.search);
-                const productId = params.get('id');
-                if (productId) {
-                    sessionStorage.setItem('clickedProductId', productId);
-                }
-            } catch (err) {
-                const match = window.location.search.match(/id=([^&]+)/);
-                if (match && match[1]) {
-                    sessionStorage.setItem('clickedProductId', match[1]);
-                }
-            }
-        }
 
         // Rola de forma instantânea até o card do produto ao retornar para evitar qualquer animação de rolagem
         const clickedProductId = sessionStorage.getItem('clickedProductId');
@@ -229,7 +187,8 @@ document.addEventListener('DOMContentLoaded', () => {
             htmlEl.style.scrollBehavior = 'auto';
 
             setTimeout(() => {
-                const targetLink = document.querySelector(`#produtos a[href*="id=${clickedProductId}"]`);
+                const targetLink = Array.from(document.querySelectorAll('#produtos .product-card a[href]'))
+                    .find((a) => a.getAttribute('href') === clickedProductId);
                 if (targetLink) {
                     const card = targetLink.closest('.product-card');
                     if (card) {
@@ -331,4 +290,255 @@ if ('serviceWorker' in navigator) {
     });
 }
 
+// Mantem o ano do rodape sempre atual (o HTML ja traz um valor de partida)
+(function () {
+    var el = document.getElementById('ano-atual');
+    if (el) el.textContent = new Date().getFullYear();
+})();
 
+// Avaliacoes do Google ao vivo: so consulta quando a secao esta chegando na tela.
+// Se a consulta nao estiver configurada ou falhar, ficam as que ja estao no HTML.
+(function () {
+    const lista = document.getElementById('avaliacoes-google');
+    if (!lista || !('IntersectionObserver' in window)) return;
+    const el = (tag, classe, texto) => {
+        const e = document.createElement(tag);
+        if (classe) e.className = classe;
+        if (texto) e.textContent = texto;
+        return e;
+    };
+    const link = (url, texto, classe) => {
+        const a = el('a', classe, texto);
+        if (/^https:\/\//.test(url || '')) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+        return a;
+    };
+    // Quem vem do Google ao vivo tambem ganha um buque do catalogo, um diferente por cartao.
+    const fotos = (lista.dataset.fotos || '').split(' ').filter(Boolean);
+    const fotoDe = (i) => {
+        if (!fotos.length) return el('div', 'cartao-envelope');
+        const caixa = el('div', 'cartao-foto'), img = el('img');
+        img.alt = ''; img.width = 600; img.height = 800; img.loading = 'lazy'; img.draggable = false;
+        img.src = fotos[i % fotos.length];
+        caixa.append(img);
+        return caixa;
+    };
+    const cartao = (a, i) => {
+        const f = el('figure', 'google-review-card cartao-cliente cartao-vivo');
+        const papel = el('div', 'cartao-papel');
+        const foto = el('div', 'user-avatar avatar-pic', (a.nome || 'G')[0]);
+        if (/^https:\/\//.test(a.foto || '')) {
+            const rosto = el('img');
+            rosto.alt = ''; rosto.width = 34; rosto.height = 34; rosto.referrerPolicy = 'no-referrer';
+            rosto.onload = () => foto.replaceChildren(rosto);
+            rosto.src = a.foto;
+        }
+        const estrelas = el('div', 'card-stars', '★'.repeat(a.estrelas) + '☆'.repeat(5 - a.estrelas));
+        estrelas.setAttribute('role', 'img');
+        estrelas.setAttribute('aria-label', a.estrelas + ' de 5 estrelas');
+        const quem = el('figcaption');
+        quem.append(foto, link(a.perfil, a.nome, 'user-name'), el('span', 'review-date', a.quando));
+        papel.append(estrelas, el('blockquote', 'review-text', a.texto), quem, link(a.link, 'Ler no Google Maps', 'review-link'));
+        f.append(fotoDe(i), papel);
+        return f;
+    };
+    const obs = new IntersectionObserver((entradas) => {
+        if (!entradas.some((e) => e.isIntersecting)) return;
+        obs.disconnect();
+        fetch('/api/avaliacoes').then((r) => (r.status === 200 ? r.json() : null)).then((d) => {
+            if (!d || !d.nota || !d.total) return;
+            document.getElementById('nota-google').textContent = d.nota.toLocaleString('pt-BR', { minimumFractionDigits: 1 });
+            document.getElementById('total-google').textContent = d.total.toLocaleString('pt-BR');
+            document.querySelectorAll('[data-nota]').forEach((e) => { e.textContent = document.getElementById('nota-google').textContent; });
+            document.querySelectorAll('[data-total]').forEach((e) => { e.textContent = document.getElementById('total-google').textContent; });
+            const vivos = d.itens.filter((a) => a.nome);
+            lista.querySelectorAll('[data-autor]').forEach((c) => {
+                if (vivos.some((a) => a.nome === c.dataset.autor)) c.remove();
+            });
+            lista.prepend(...vivos.map(cartao));
+            lista.scrollLeft = 0;
+        }).catch(() => {});
+    }, { rootMargin: '300px' });
+    obs.observe(lista);
+})();
+
+// Desenhos em traco (o caminho da loja ate a porta): crescem quando entram na tela.
+(function () {
+    const itens = document.querySelectorAll('[data-cresce]');
+    if (!itens.length) return;
+    if (!('IntersectionObserver' in window)) return itens.forEach((e) => e.classList.add('cresceu'));
+    const obs = new IntersectionObserver((e) => e.forEach((x) => {
+        if (x.isIntersecting) { obs.unobserve(x.target); x.target.classList.add('cresceu'); }
+    }), { threshold: 0.35 });
+    itens.forEach((e) => obs.observe(e));
+})();
+
+// Rosa de frases (video feito com o FORM//FLUX, github.com/Sxnjiq/formflux, licenca MIT).
+// Um arquivo so: de 0 a 10 s ela nasce; de 10 a 18 s e a volta, que termina no quadro em que
+// comecou; o resto repete o inicio da volta. Dois videos se revezam: o de baixo entra em sintonia
+// com o de cima durante essa sobra e so entao passa para a frente, com os dois no mesmo quadro.
+(function () {
+    const rosa = document.querySelector('.rosa-frases');
+    if (!rosa) return;
+    const INICIO = 10, VOLTA = 8, FIM = INICIO + VOLTA;
+    const foto = () => {
+        const i = document.createElement('img');
+        i.src = rosa.dataset.foto; i.alt = ''; i.width = 640; i.height = 992;
+        rosa.replaceChildren(i);
+    };
+    const economiza = navigator.connection && navigator.connection.saveData;
+    if (economiza || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return foto();
+
+    const prazo = new AbortController(); // rede lenta: depois de 7 s olhando para o vazio, entra a foto
+    let frente, tras, juntos = 0, visivel = false, pedido = 0, parado = false;
+    const desistir = () => { parado = true; cancelAnimationFrame(pedido); foto(); };
+    const tocar = (v) => {
+        const p = v.play();
+        // Pausar no meio do play() tambem rejeita; so desiste se o aparelho proibe tocar sozinho.
+        if (p) p.catch((e) => { if (e.name === 'NotAllowedError') desistir(); });
+    };
+    const novo = (src) => {
+        const v = document.createElement('video');
+        v.muted = true; v.playsInline = true; v.preload = 'auto';
+        v.width = 640; v.height = 992;
+        v.setAttribute('aria-hidden', 'true');
+        v.addEventListener('error', desistir);
+        v.src = src;
+        // Quadro que esta mesmo na tela (o currentTime corre na frente do que aparece).
+        v.quadro = () => v.currentTime;
+        if (v.requestVideoFrameCallback) {
+            let q = -1;
+            const ver = (agora, m) => { q = m.mediaTime; v.requestVideoFrameCallback(ver); };
+            v.requestVideoFrameCallback(ver);
+            v.quadro = () => q;
+        }
+        return v;
+    };
+    const trocar = () => {
+        juntos = 0;
+        frente.style.zIndex = 0; tras.style.zIndex = 1;
+        [frente, tras] = [tras, frente];
+        frente.playbackRate = 1;
+        tras.pause(); tras.currentTime = INICIO;
+    };
+    const passo = () => {
+        if (parado || !visivel) return;
+        pedido = requestAnimationFrame(passo);
+        if (frente.currentTime < FIM || tras.readyState < 2 || tras.seeking) return;
+        if (tras.paused) return tocar(tras);
+        // Troca so quando os dois mostram o mesmo quadro, com o de baixo ja embalado.
+        const dif = frente.quadro() - VOLTA - tras.quadro();
+        juntos = Math.abs(dif) < 0.04 ? juntos + 1 : 0;
+        if (juntos > 8 && Math.abs(dif) < 0.01) return trocar();
+        if (frente.ended) { // aba travada: alinha de uma vez no quadro que esta na tela
+            tras.addEventListener('seeked', trocar, { once: true });
+            tras.currentTime = frente.currentTime - VOLTA;
+            return;
+        }
+        // Longe: corre atras. Perto: um empurrao minimo, ate os quadros coincidirem.
+        const ritmo = Math.abs(dif) < 0.01 ? 1 : juntos ? 1 + Math.sign(dif) * 0.08 : Math.min(1.6, Math.max(0.6, 1 + dif * 4));
+        if (Math.abs(tras.playbackRate - ritmo) > 0.03) tras.playbackRate = ritmo;
+    };
+    const andar = () => {
+        if (!frente && visivel) setTimeout(() => { if (!frente) prazo.abort(); }, 7000);
+        if (!frente || parado) return;
+        cancelAnimationFrame(pedido);
+        if (visivel) { if (!frente.ended) tocar(frente); passo(); } else { frente.pause(); tras.pause(); }
+    };
+    const perto = new IntersectionObserver((e) => {
+        if (!e.some((x) => x.isIntersecting)) return;
+        perto.disconnect();
+        fetch(rosa.dataset.video, { signal: prazo.signal }).then((r) => { if (!r.ok) throw r; return r.blob(); }).then((b) => {
+            const src = URL.createObjectURL(b);
+            frente = novo(src); tras = novo(src);
+            frente.style.zIndex = 1; tras.style.zIndex = 0;
+            tras.addEventListener('loadedmetadata', () => { tras.currentTime = INICIO; }, { once: true });
+            rosa.append(tras, frente);
+            andar();
+        }).catch(foto);
+    }, { rootMargin: '1600px' });
+    perto.observe(rosa);
+    new IntersectionObserver((e) => { visivel = e[e.length - 1].isIntersecting; andar(); }, { threshold: 0.2 }).observe(rosa);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) andar(); });
+})();
+
+// Acoes sociais no celular: os cartoes passam sozinhos e dao a volta sem pular. Ha uma copia de
+// cada cartao antes e depois dos originais; ao parar numa copia, a lista volta ao original igual.
+(function () {
+    const lista = document.querySelector('.social-projects-grid');
+    const pontos = document.querySelector('.acoes-pontos');
+    if (!lista || !pontos) return;
+    const itens = [...lista.children], n = itens.length;
+    const celular = matchMedia('(max-width: 768px)'), calmo = matchMedia('(prefers-reduced-motion: reduce)');
+    const copia = (e) => { const c = e.cloneNode(true); c.classList.add('copia'); c.setAttribute('aria-hidden', 'true'); return c; };
+    lista.prepend(...itens.map(copia));
+    lista.append(...itens.map(copia));
+    const todos = [...lista.children];
+    const botoes = itens.map((e, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Ver ' + e.querySelector('h3').textContent);
+        b.addEventListener('click', () => { ir(n + i); esperar(9000); });
+        return b;
+    });
+    pontos.replaceChildren(...botoes);
+
+    let atual = n, tempo = 0, parou = 0, visivel = false, tocando = false;
+    const alvo = (i) => todos[i].offsetLeft - lista.offsetLeft - (lista.clientWidth - todos[i].offsetWidth) / 2;
+    const marcar = () => botoes.forEach((b, i) => (i === atual % n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    const ir = (i, suave = true) => {
+        atual = Math.max(0, Math.min(i, todos.length - 1));
+        lista.scrollTo({ left: alvo(atual), behavior: suave && !calmo.matches ? 'smooth' : 'instant' });
+        marcar();
+    };
+    const esperar = (ms) => {
+        clearTimeout(tempo);
+        if (!visivel || tocando || calmo.matches || !celular.matches || document.hidden) return;
+        tempo = setTimeout(() => { ir(atual + 1); esperar(4500); }, ms);
+    };
+    const assentar = () => {
+        if (tocando || !celular.matches) return;
+        const meio = lista.scrollLeft;
+        atual = todos.reduce((m, _, i) => (Math.abs(alvo(i) - meio) < Math.abs(alvo(m) - meio) ? i : m), 0);
+        if (atual < n || atual >= 2 * n) ir(n + (atual % n), false); else marcar();
+    };
+    lista.addEventListener('scroll', () => { clearTimeout(parou); parou = setTimeout(assentar, 140); }, { passive: true });
+    lista.addEventListener('touchstart', () => { tocando = true; clearTimeout(tempo); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach((e) => lista.addEventListener(e, () => {
+        tocando = false;
+        clearTimeout(parou); parou = setTimeout(assentar, 140);
+        esperar(9000);
+    }, { passive: true }));
+    const [antes, depois] = document.querySelectorAll('.acoes-controles .slider-arrow');
+    antes.addEventListener('click', () => { ir(atual - 1); esperar(9000); });
+    depois.addEventListener('click', () => { ir(atual + 1); esperar(9000); });
+    document.addEventListener('visibilitychange', () => esperar(4500));
+    let largura = 0;
+    new ResizeObserver(() => {
+        if (lista.clientWidth === largura) return;
+        largura = lista.clientWidth;
+        if (celular.matches) ir(n + (atual % n), false);
+        esperar(4500);
+    }).observe(lista);
+    new IntersectionObserver((e) => { visivel = e[e.length - 1].isIntersecting; esperar(4500); }, { threshold: 0.5 }).observe(lista);
+})();
+
+// Setas dos depoimentos
+(function () {
+    const lista = document.getElementById('avaliacoes-google');
+    const [antes, depois] = document.querySelectorAll('.depoimentos-setas .slider-arrow');
+    if (!lista || !depois) return;
+    const passar = (lado) => {
+        const passo = lista.firstElementChild.offsetWidth + (parseFloat(getComputedStyle(lista).columnGap) || 0);
+        const cabem = Math.max(1, Math.floor(lista.clientWidth / passo));
+        lista.scrollBy({ left: lado * passo * cabem, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    };
+    const ver = () => {
+        antes.disabled = lista.scrollLeft < 4;
+        depois.disabled = lista.scrollLeft > lista.scrollWidth - lista.clientWidth - 4;
+    };
+    antes.addEventListener('click', () => passar(-1));
+    depois.addEventListener('click', () => passar(1));
+    lista.addEventListener('scroll', ver, { passive: true });
+    addEventListener('resize', ver);
+    ver();
+})();

@@ -1,4 +1,34 @@
+# Todos os buscadores e assistentes de IA podem ler este site.
 User-agent: *
+Allow: /
+
+# Declarados um a um para que ninguém seja bloqueado por engano no futuro.
+# OpenAI (ChatGPT)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+# Anthropic (Claude)
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+# Google (Busca, Gemini)
+User-agent: Googlebot
+User-agent: Google-Extended
+# Microsoft (Bing, Copilot)
+User-agent: bingbot
+# Perplexity
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+# Brave (índice usado também pelo Claude)
+User-agent: BraveSearchBot
+# Meta AI e prévia de link no WhatsApp
+User-agent: meta-webindexer
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
+User-agent: facebookexternalhit
+# Apple (Siri, Spotlight)
+User-agent: Applebot
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://www.floriculturarecife.shop/sitemap.xml

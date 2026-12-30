@@ -1,153 +1,160 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.floriculturarecife.shop/</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/og/destaque.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=box-glamour-rosas</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/box-glamour-rosas</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/box_glamour_rosas.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=box-sol-da-minha-vida</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/buque-romance</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/buque_romance_novo.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=buque-amor-felicidade</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/buque-encanto-lirios</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/buque_encanto_lirios.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=buque-aniversario</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/buque-mix-felicidade</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/bouquet_happiness.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=buque-conquista</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/conquista-romantico</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/conquista_romantico.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=buque-dlirios</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/buque-dlirios</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/buque_dlirios.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=buque-encanto-lirios</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/buque-rosas-eternos-namorados</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/buque_gigante_rosas.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=buque-lirios-rosas</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/box-sol-da-minha-vida</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/birthday_basket.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=buque-mix-felicidade</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/buque-mix-flores</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/buque_mix_flores.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=buque-mix-flores</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/buque-amor-felicidade</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/buque_amor_felicidade.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=buque-romance</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/cesta-cafe-buque-rosas</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/cesta_cafe_buque_rosas.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=buque-rosas-brancas</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/buque-rosas-brancas</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/buque_rosas_brancas.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=buque-rosas-eternos-namorados</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/orquideas</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/orquideas.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=cesta-cafe-buque-rosas</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/kit-romance</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/kit_romance.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=cesta-de-girass%C3%B3is-com-rosas</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/mix-especial</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/mix_especial.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=cesta-mix-mimo-especial</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/kit-especial-te-amo</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/kit_especial_te_amo.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=cesta-romantica-com-chocolate</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/mimo-girassois</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/mimo_girassois.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=conquista-romantico</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/cesta-romantica-com-chocolate</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/cesta_romantica_com_chocolate.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=kit-especial-te-amo</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/cesta-de-girassois-com-rosas</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/cesta_de_girassois_com_rosas.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=kit-romance</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/cesta-mix-mimo-especial</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/cesta_mix_mimo_especial.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=kit-rosas-e-chocolate</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/buque-conquista</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/buque_conquista.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=mimo-girass%C3%B3is</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/kit-rosas-e-chocolate</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/luxury_basket_joy.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=mix-especial</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/buque-lirios-rosas</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/bouquet_lilies_roses.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://www.floriculturarecife.shop/produto?id=orquideas</loc>
-    <lastmod>2026-10-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.floriculturarecife.shop/buque-aniversario</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://www.floriculturarecife.shop/images/bouquet_anniversary.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.floriculturarecife.shop/buques-de-rosas</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.floriculturarecife.shop/cestas-boxes-e-kits</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.floriculturarecife.shop/buques-de-girassol</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.floriculturarecife.shop/flores-para-aniversario</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.floriculturarecife.shop/catalogo</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.floriculturarecife.shop/floricultura-em-boa-viagem</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.floriculturarecife.shop/entrega-de-flores-recife</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://www.floriculturarecife.shop/como-cuidar-de-buque-de-rosas</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

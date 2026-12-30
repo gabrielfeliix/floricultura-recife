@@ -1,19 +1,22 @@
 // Bump this version whenever the caching logic or the app shell changes.
 // v9: fixes "not found" on back-navigation caused by caching Vercel cleanUrls
-// redirects (/index.html -> /, /produto.html -> /produto) and replaying them
+// redirects (/index.html -> /) and replaying them
 // to navigation requests, which browsers reject outright.
-const CACHE_NAME = 'floricultura-recife-v9';
+// v11: visual.css and the hero redesign.
+// v10: one static page per product (/buque-romance) replaces /produto?id=.
+const CACHE_NAME = 'floricultura-recife-v15';
 
 // Only clean URLs here. Never list *.html: with cleanUrls enabled on Vercel
 // those 308-redirect, and a cached redirected response breaks navigations.
 const PRECACHE_ASSETS = [
   '/',
-  '/produto',
   '/styles.css',
   '/script.js',
+  '/conteudo.css',
+  '/visual.css',
   '/images/logo.png',
   '/images/logo.webp',
-  '/images/hero_floral_arrangement.webp',
+  '/images/hero_buque_gigante.webp',
   '/images/about_florist_detail.webp'
 ];
 
@@ -55,6 +58,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
 
+  // Video and audio ask for byte ranges, which the cache cannot answer.
+  if (request.headers.has('range')) return;
+
   // Leave everything we don't own to the browser.
   if (request.method !== 'GET' || !request.url.startsWith(self.location.origin)) {
     return;
@@ -92,7 +98,7 @@ self.addEventListener('fetch', (event) => {
   // Static assets: stale-while-revalidate, never resolving to undefined.
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
-      const cached = await cache.match(request, { ignoreSearch: true });
+      const cached = await cache.match(request);
 
       const fromNetwork = fetch(request)
         .then((response) => {

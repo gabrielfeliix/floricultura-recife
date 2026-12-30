@@ -1,36 +1,105 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/produto.html", "destination": "/produto", "permanent": true }
-  ],
-  "rewrites": [
-    { "source": "/produto", "destination": "/produto.html" }
+    {"source": "/(.*)", "has": [{"type": "host", "value": "floriculturarecife.shop"}], "destination": "https://www.floriculturarecife.shop/$1", "permanent": true},
+    {"source": "/(.*)", "has": [{"type": "host", "value": "floriculturarecife.vercel.app"}], "destination": "https://www.floriculturarecife.shop/$1", "permanent": true},
+    {"source": "/index.html", "destination": "/", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "box-glamour-rosas"}], "destination": "/box-glamour-rosas", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "box-glamour-rosas"}], "destination": "/box-glamour-rosas", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "buque-romance"}], "destination": "/buque-romance", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "buque-romance"}], "destination": "/buque-romance", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "buque-encanto-lirios"}], "destination": "/buque-encanto-lirios", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "buque-encanto-lirios"}], "destination": "/buque-encanto-lirios", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "buque-mix-felicidade"}], "destination": "/buque-mix-felicidade", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "buque-mix-felicidade"}], "destination": "/buque-mix-felicidade", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "conquista-romantico"}], "destination": "/conquista-romantico", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "conquista-romantico"}], "destination": "/conquista-romantico", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "buque-dlirios"}], "destination": "/buque-dlirios", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "buque-dlirios"}], "destination": "/buque-dlirios", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "buque-rosas-eternos-namorados"}], "destination": "/buque-rosas-eternos-namorados", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "buque-rosas-eternos-namorados"}], "destination": "/buque-rosas-eternos-namorados", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "box-sol-da-minha-vida"}], "destination": "/box-sol-da-minha-vida", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "box-sol-da-minha-vida"}], "destination": "/box-sol-da-minha-vida", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "buque-mix-flores"}], "destination": "/buque-mix-flores", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "buque-mix-flores"}], "destination": "/buque-mix-flores", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "buque-amor-felicidade"}], "destination": "/buque-amor-felicidade", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "buque-amor-felicidade"}], "destination": "/buque-amor-felicidade", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "cesta-cafe-buque-rosas"}], "destination": "/cesta-cafe-buque-rosas", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "cesta-cafe-buque-rosas"}], "destination": "/cesta-cafe-buque-rosas", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "buque-rosas-brancas"}], "destination": "/buque-rosas-brancas", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "buque-rosas-brancas"}], "destination": "/buque-rosas-brancas", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "orquideas"}], "destination": "/orquideas", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "orquideas"}], "destination": "/orquideas", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "kit-romance"}], "destination": "/kit-romance", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "kit-romance"}], "destination": "/kit-romance", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "mix-especial"}], "destination": "/mix-especial", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "mix-especial"}], "destination": "/mix-especial", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "kit-especial-te-amo"}], "destination": "/kit-especial-te-amo", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "kit-especial-te-amo"}], "destination": "/kit-especial-te-amo", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "mimo-girassóis"}], "destination": "/mimo-girassois", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "mimo-girassóis"}], "destination": "/mimo-girassois", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "mimo-girassois"}], "destination": "/mimo-girassois", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "mimo-girassois"}], "destination": "/mimo-girassois", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "cesta-romantica-com-chocolate"}], "destination": "/cesta-romantica-com-chocolate", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "cesta-romantica-com-chocolate"}], "destination": "/cesta-romantica-com-chocolate", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "cesta-de-girassóis-com-rosas"}], "destination": "/cesta-de-girassois-com-rosas", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "cesta-de-girassóis-com-rosas"}], "destination": "/cesta-de-girassois-com-rosas", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "cesta-de-girassois-com-rosas"}], "destination": "/cesta-de-girassois-com-rosas", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "cesta-de-girassois-com-rosas"}], "destination": "/cesta-de-girassois-com-rosas", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "cesta-mix-mimo-especial"}], "destination": "/cesta-mix-mimo-especial", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "cesta-mix-mimo-especial"}], "destination": "/cesta-mix-mimo-especial", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "buque-conquista"}], "destination": "/buque-conquista", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "buque-conquista"}], "destination": "/buque-conquista", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "kit-rosas-e-chocolate"}], "destination": "/kit-rosas-e-chocolate", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "kit-rosas-e-chocolate"}], "destination": "/kit-rosas-e-chocolate", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "buque-lirios-rosas"}], "destination": "/buque-lirios-rosas", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "buque-lirios-rosas"}], "destination": "/buque-lirios-rosas", "permanent": true},
+    {"source": "/produto", "has": [{"type": "query", "key": "id", "value": "buque-aniversario"}], "destination": "/buque-aniversario", "permanent": true},
+    {"source": "/produto.html", "has": [{"type": "query", "key": "id", "value": "buque-aniversario"}], "destination": "/buque-aniversario", "permanent": true},
+    {"source": "/produto", "destination": "/catalogo", "permanent": true},
+    {"source": "/produto.html", "destination": "/catalogo", "permanent": true},
+    {"source": "/images/BUQUE%20GIGANTE.webp", "destination": "/images/buque_gigante_rosas.webp", "permanent": true}
   ],
   "headers": [
     {
       "source": "/sw.js",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
-        { "key": "Service-Worker-Allowed", "value": "/" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
       ]
     },
     {
       "source": "/script.js",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
       ]
     },
     {
-      "source": "/(|produto)",
+      "source": "/llms.txt",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
       ]
     },
     {
       "source": "/images/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     }
   ]

@@ -1,0 +1,716 @@
+[
+  {
+    "slug": "box-glamour-rosas",
+    "nome": "Box Glamour Rosas Vermelhas",
+    "tipo": "Box de flores",
+    "imagem": "box_glamour_rosas.webp",
+    "wa": "6778090658925240",
+    "alt": "Box Glamour com rosas vermelhas em caixa de linho com corrente dourada e alça",
+    "resumo": "Rosas vermelhas em caixa de linho com corrente dourada e alça longa, um arranjo que se carrega como bolsa. Encomende na Floricultura Recife, em Boa Viagem.",
+    "descricao": [
+      "O Box Glamour reúne rosas vermelhas selecionadas em uma caixa estruturada de linho cru, com corrente dourada na frente e alça longa. O resultado é um arranjo que se carrega como uma bolsa e fica pronto para decorar a mesa, sem precisar de vaso.",
+      "É uma opção moderna para quem quer dar rosas vermelhas fugindo do buquê tradicional."
+    ],
+    "flores": [
+      "Rosas vermelhas",
+      "Ramos de eucalipto"
+    ],
+    "embalagem": "Caixa de linho cru com corrente dourada e alça longa",
+    "acompanha": [],
+    "ocasioes": [
+      "Aniversário",
+      "Namoro e casamento",
+      "Dia dos Namorados"
+    ],
+    "cuidados": [
+      "rosa"
+    ]
+  },
+  {
+    "slug": "buque-romance",
+    "nome": "Buquê Romance",
+    "tipo": "Buquê",
+    "imagem": "buque_romance_novo.webp",
+    "wa": "24081842044828036",
+    "alt": "Buquê Romance com 20 rosas vermelhas em papel kraft e laço branco",
+    "resumo": "Buquê com 20 rosas vermelhas aveludadas, mosquitinho e laço branco. Um clássico para declarar amor, com entrega em Recife.",
+    "descricao": [
+      "O Buquê Romance leva 20 rosas vermelhas aveludadas, com toques de mosquitinho entre os botões. A embalagem combina papel kraft por dentro, camada branca translúcida por fora e laço branco.",
+      "É o buquê clássico de rosas vermelhas para pedir em namoro, comemorar aniversário de casamento ou dizer “eu te amo” sem precisar de data."
+    ],
+    "flores": [
+      "20 rosas vermelhas",
+      "Mosquitinho (gipsofila)",
+      "Folhagem verde"
+    ],
+    "embalagem": "Papel kraft com camada branca translúcida e laço branco",
+    "acompanha": [],
+    "ocasioes": [
+      "Namoro e casamento",
+      "Dia dos Namorados",
+      "Aniversário"
+    ],
+    "cuidados": [
+      "rosa"
+    ]
+  },
+  {
+    "slug": "buque-encanto-lirios",
+    "nome": "Buquê Encanto de Lírios",
+    "tipo": "Buquê",
+    "imagem": "buque_encanto_lirios.webp",
+    "wa": "27259950106972546",
+    "alt": "Buquê Encanto de Lírios com lírios rosa e amarelos, rosas claras e rosas laranja",
+    "resumo": "Lírios rosa e amarelos com rosas cor-de-rosa e laranja, eucalipto e laço vinho. Buquê perfumado com entrega em Recife.",
+    "descricao": [
+      "Neste buquê, lírios cor-de-rosa e amarelos dividem espaço com rosas cor-de-rosa e rosas em tons de laranja, pequenas flores lilás e eucalipto. Alguns lírios seguem em botão e abrem nos dias seguintes, o que prolonga a beleza do presente.",
+      "A embalagem rosa é arrematada por um laço vinho com filete dourado. Combina com homenagens, conquistas e com quem gosta de flores perfumadas."
+    ],
+    "flores": [
+      "Lírios cor-de-rosa",
+      "Lírios amarelos",
+      "Rosas cor-de-rosa",
+      "Rosas laranja",
+      "Pequenas flores lilás",
+      "Eucalipto"
+    ],
+    "embalagem": "Papel rosa com laço vinho e dourado",
+    "acompanha": [],
+    "ocasioes": [
+      "Aniversário",
+      "Dia das Mães",
+      "Homenagem e agradecimento"
+    ],
+    "cuidados": [
+      "lirio",
+      "rosa"
+    ]
+  },
+  {
+    "slug": "buque-mix-felicidade",
+    "nome": "Buquê Mix de Felicidade",
+    "tipo": "Buquê",
+    "imagem": "bouquet_happiness.webp",
+    "wa": "6005308332890141",
+    "alt": "Cliente segurando o Buquê Mix de Felicidade com girassóis, rosas claras e rosas laranja",
+    "resumo": "Girassóis, rosas champanhe e rosas laranja em embalagem dourada com laço amarelo. Buquê alegre com entrega em Recife.",
+    "descricao": [
+      "O Mix de Felicidade junta girassóis, rosas em tom champanhe e rosas laranja, com flores do campo amarelas e folhagem. É um buquê alto e solar, todo em amarelo, dourado e laranja.",
+      "A embalagem dourada com laço amarelo acompanha a paleta. Boa escolha para aniversário, formatura ou para parabenizar alguém por uma conquista."
+    ],
+    "flores": [
+      "Girassóis",
+      "Rosas champanhe",
+      "Rosas laranja",
+      "Flores do campo amarelas",
+      "Folhagem verde"
+    ],
+    "embalagem": "Embalagem dourada com laço amarelo",
+    "acompanha": [],
+    "ocasioes": [
+      "Aniversário",
+      "Formatura e conquistas",
+      "Homenagem e agradecimento"
+    ],
+    "cuidados": [
+      "girassol",
+      "rosa"
+    ]
+  },
+  {
+    "slug": "conquista-romantico",
+    "nome": "Conquista Romântico",
+    "tipo": "Buquê com balão",
+    "imagem": "conquista_romantico.webp",
+    "wa": "8999687273460186",
+    "alt": "Buquê de rosas vermelhas Conquista Romântico com balão vermelho em formato de coração",
+    "resumo": "Buquê de rosas vermelhas acompanhado de balão metalizado em formato de coração. Surpresa romântica com entrega em Recife.",
+    "descricao": [
+      "O Conquista Romântico é um buquê de rosas vermelhas com folhagem verde, envolvido em tela vermelha com fios dourados, que chega acompanhado de um balão metalizado vermelho em formato de coração.",
+      "Foi pensado para surpresas: pedido de namoro, aniversário de casamento ou Dia dos Namorados."
+    ],
+    "flores": [
+      "Rosas vermelhas",
+      "Folhagem verde"
+    ],
+    "embalagem": "Tela vermelha com fios dourados e laço vermelho",
+    "acompanha": [
+      "Balão metalizado em formato de coração"
+    ],
+    "ocasioes": [
+      "Namoro e casamento",
+      "Dia dos Namorados"
+    ],
+    "cuidados": [
+      "rosa"
+    ]
+  },
+  {
+    "slug": "buque-dlirios",
+    "nome": "Buquê D'Lírios",
+    "tipo": "Buquê",
+    "imagem": "buque_dlirios.webp",
+    "wa": "26731351799831708",
+    "alt": "Buquê D'Lírios com lírios cor-de-rosa, rosas claras, mosquitinho e eucalipto",
+    "resumo": "Lírios cor-de-rosa com rosas claras, mosquitinho e eucalipto, em kraft e papel rosa. Buquê com entrega em Recife.",
+    "descricao": [
+      "O Buquê D'Lírios combina lírios cor-de-rosa bem abertos com rosas em tom rosa-claro, mosquitinho e eucalipto. Os botões de lírio que ainda estão fechados abrem ao longo dos dias.",
+      "A embalagem mistura papel kraft e papel rosa, com laço vinho e dourado. Se quiser enviar chocolates junto, como na foto, combine pelo WhatsApp."
+    ],
+    "flores": [
+      "Lírios cor-de-rosa",
+      "Rosas rosa-claro",
+      "Mosquitinho (gipsofila)",
+      "Eucalipto"
+    ],
+    "embalagem": "Papel kraft e papel rosa com laço vinho e dourado",
+    "acompanha": [],
+    "ocasioes": [
+      "Aniversário",
+      "Dia das Mães",
+      "Namoro e casamento"
+    ],
+    "cuidados": [
+      "lirio",
+      "rosa"
+    ]
+  },
+  {
+    "slug": "buque-rosas-eternos-namorados",
+    "nome": "Buquê Rosas Eternos Namorados",
+    "tipo": "Buquê gigante",
+    "imagem": "buque_gigante_rosas.webp",
+    "wa": "26946331185024414",
+    "alt": "Buquê gigante de 1,50 m com rosas vermelhas, lírios, urso de pelúcia e balão Te Amo",
+    "resumo": "Buquê gigante de 1,50 metro com rosas vermelhas, lírios, urso de pelúcia e balão “Te Amo”. Surpresa grandiosa com entrega em Recife.",
+    "descricao": [
+      "Este é o buquê gigante da Floricultura Recife: cerca de 1,50 metro de altura, com rosas vermelhas, lírios cor-de-rosa, rosas claras e folhagens. Vem com um urso de pelúcia grande e um balão metalizado em formato de coração com a mensagem “Te Amo”.",
+      "É a opção para quem quer uma surpresa que ninguém esquece, em pedidos de casamento, bodas e Dia dos Namorados."
+    ],
+    "flores": [
+      "Rosas vermelhas",
+      "Lírios cor-de-rosa",
+      "Rosas claras",
+      "Folhagens"
+    ],
+    "embalagem": "Tecido e papel em tons de rosa e vinho, com laços",
+    "acompanha": [
+      "Urso de pelúcia gigante",
+      "Balão metalizado de coração “Te Amo”"
+    ],
+    "medida": "1,50 m de altura",
+    "ocasioes": [
+      "Namoro e casamento",
+      "Dia dos Namorados",
+      "Aniversário"
+    ],
+    "cuidados": [
+      "rosa",
+      "lirio"
+    ]
+  },
+  {
+    "slug": "box-sol-da-minha-vida",
+    "nome": "Box Sol da Minha Vida",
+    "tipo": "Box de flores",
+    "imagem": "birthday_basket.webp",
+    "wa": "26218650267730367",
+    "alt": "Box Sol da Minha Vida com girassóis em caixa preta com a frase Você é o sol que ilumina minha vida",
+    "resumo": "Girassóis em caixa preta com a frase “Você é o sol que ilumina minha vida”. Box de girassol com entrega em Recife.",
+    "descricao": [
+      "A Box Sol da Minha Vida traz girassóis grandes com folhagem verde em uma caixa preta com a frase “Você é o sol que ilumina minha vida”. A mensagem já vai no presente, e a caixa dispensa vaso.",
+      "O girassol é associado à alegria e à lealdade, por isso funciona tanto para namorados quanto para mãe, amiga ou colega de trabalho."
+    ],
+    "flores": [
+      "Girassóis",
+      "Folhagem verde"
+    ],
+    "embalagem": "Caixa preta com a frase “Você é o sol que ilumina minha vida”",
+    "acompanha": [],
+    "ocasioes": [
+      "Aniversário",
+      "Namoro e casamento",
+      "Dia das Mães"
+    ],
+    "cuidados": [
+      "girassol"
+    ]
+  },
+  {
+    "slug": "buque-mix-flores",
+    "nome": "Buquê Mix de Flores",
+    "tipo": "Buquê",
+    "imagem": "buque_mix_flores.jpg",
+    "wa": "6677946252296516",
+    "alt": "Buquê Mix de Flores grande com girassóis, rosas coloridas e embalagem de juta",
+    "resumo": "Buquê grande e colorido com girassóis, rosas em tons de laranja e pink, flores brancas e embalagem de juta. Entrega em Recife.",
+    "descricao": [
+      "O Buquê Mix de Flores é volumoso e bem colorido: girassóis, rosas em tons de laranja e pink, flores cor-de-rosa e brancas, flores do campo amarelas e bastante folhagem.",
+      "A embalagem de juta natural dá o acabamento rústico. É indicado para quem não quer escolher uma flor só e prefere um presente grande e alegre."
+    ],
+    "flores": [
+      "Girassóis",
+      "Rosas laranja",
+      "Rosas pink",
+      "Flores cor-de-rosa e brancas",
+      "Flores do campo amarelas",
+      "Folhagens"
+    ],
+    "embalagem": "Juta natural",
+    "acompanha": [],
+    "ocasioes": [
+      "Aniversário",
+      "Formatura e conquistas",
+      "Homenagem e agradecimento"
+    ],
+    "cuidados": [
+      "girassol",
+      "rosa"
+    ]
+  },
+  {
+    "slug": "buque-amor-felicidade",
+    "nome": "Buquê Amor e Felicidade",
+    "tipo": "Buquê",
+    "imagem": "buque_amor_felicidade.webp",
+    "wa": "26904336315847929",
+    "alt": "Buquê Amor e Felicidade com rosas vermelhas e girassóis em embalagem vermelha",
+    "resumo": "Rosas vermelhas com girassóis em embalagem vermelha. Buquê que une amor e alegria, com entrega em Recife.",
+    "descricao": [
+      "O Buquê Amor e Felicidade mistura rosas vermelhas e girassóis, com pequenas flores brancas e folhagem no preenchimento. A embalagem e o laço são vermelhos.",
+      "A rosa vermelha fala de amor e o girassol, de alegria. Por isso é um dos buquês mais fáceis de acertar em aniversário de namoro ou de casamento."
+    ],
+    "flores": [
+      "Rosas vermelhas",
+      "Girassóis",
+      "Pequenas flores brancas",
+      "Folhagem verde"
+    ],
+    "embalagem": "Papel vermelho com laço vermelho",
+    "acompanha": [],
+    "ocasioes": [
+      "Namoro e casamento",
+      "Aniversário",
+      "Dia dos Namorados"
+    ],
+    "cuidados": [
+      "rosa",
+      "girassol"
+    ]
+  },
+  {
+    "slug": "cesta-cafe-buque-rosas",
+    "nome": "Cesta Café da Manhã com Buquê de Rosas Vermelhas",
+    "tipo": "Cesta de café da manhã",
+    "imagem": "cesta_cafe_buque_rosas.webp",
+    "wa": "6879089138781717",
+    "alt": "Cesta de café da manhã com frutas, torradas e iogurte ao lado de buquê de rosas vermelhas",
+    "resumo": "Bandeja de café da manhã com frutas, torradas, iogurte e doces, mais um buquê de rosas vermelhas. Entrega em Recife.",
+    "descricao": [
+      "Este presente reúne duas surpresas: uma bandeja de café da manhã e um buquê de rosas vermelhas em embalagem pink com laço vermelho. Na foto, a bandeja leva uvas, maçãs, torradas, iogurte, geleia e doces.",
+      "Os itens da cesta podem variar conforme a disponibilidade. Confirme a composição do dia pelo WhatsApp e informe se há alguma alergia ou restrição alimentar."
+    ],
+    "flores": [
+      "Rosas vermelhas",
+      "Folhagem verde"
+    ],
+    "embalagem": "Bandeja de madeira e buquê em papel pink com laço vermelho",
+    "acompanha": [
+      "Bandeja de café da manhã com frutas, torradas, iogurte, geleia e doces (itens da foto, sujeitos a variação)"
+    ],
+    "ocasioes": [
+      "Aniversário",
+      "Namoro e casamento",
+      "Dia das Mães"
+    ],
+    "cuidados": [
+      "rosa"
+    ],
+    "titulo": "Cesta de café da manhã com rosas | Floricultura Recife"
+  },
+  {
+    "slug": "buque-rosas-brancas",
+    "nome": "Buquê de Rosas Brancas",
+    "tipo": "Buquê",
+    "imagem": "buque_rosas_brancas.webp",
+    "wa": "9434132433337498",
+    "alt": "Buquê de rosas brancas em papel estilo jornal com laço preto",
+    "resumo": "Rosas brancas com pequenas flores brancas e eucalipto, em papel estilo jornal e laço preto. Entrega em Recife.",
+    "descricao": [
+      "Rosas brancas selecionadas, pequenas flores brancas e folhagem de eucalipto, envolvidas em papel kraft e papel estilo jornal com a frase “I love you”. O laço preto fecha o conjunto com um ar elegante.",
+      "A rosa branca é ligada à paz, à pureza e ao respeito. Serve para casamento civil, batizado, pedido de desculpas, homenagem ou para quem prefere um presente discreto."
+    ],
+    "flores": [
+      "Rosas brancas",
+      "Pequenas flores brancas",
+      "Eucalipto"
+    ],
+    "embalagem": "Papel kraft e papel estilo jornal com laço preto",
+    "acompanha": [],
+    "ocasioes": [
+      "Homenagem e agradecimento",
+      "Namoro e casamento",
+      "Aniversário"
+    ],
+    "cuidados": [
+      "rosa"
+    ]
+  },
+  {
+    "slug": "orquideas",
+    "nome": "Orquídeas",
+    "tipo": "Planta em vaso",
+    "imagem": "orquideas.webp",
+    "wa": "8735303863223983",
+    "alt": "Orquídeas Phalaenopsis em vaso nas cores amarela, lilás e branca pintada de roxo",
+    "resumo": "Orquídeas Phalaenopsis em vaso, em cores como amarelo, lilás e branco pintado de roxo. Presente que dura, com entrega em Recife.",
+    "descricao": [
+      "Orquídeas do tipo Phalaenopsis em vaso, com hastes cheias de flores. Na foto aparecem as cores amarelo-esverdeada, lilás e branca pintada de roxo; pergunte pelo WhatsApp quais estão disponíveis no dia.",
+      "Diferente do buquê, a orquídea é uma planta viva: a floração costuma durar semanas e ela pode florescer de novo com os cuidados certos. É um presente comum para escritórios, mães, chefes e inaugurações."
+    ],
+    "flores": [
+      "Orquídea Phalaenopsis"
+    ],
+    "embalagem": "Vaso",
+    "acompanha": [],
+    "ocasioes": [
+      "Dia das Mães",
+      "Homenagem e agradecimento",
+      "Presente corporativo"
+    ],
+    "cuidados": [
+      "orquidea"
+    ]
+  },
+  {
+    "slug": "kit-romance",
+    "nome": "Kit Romance",
+    "tipo": "Kit presente",
+    "imagem": "kit_romance.webp",
+    "wa": "24586503801002988",
+    "alt": "Kit Romance com buquê de rosas vermelhas e coração de pelúcia vermelho",
+    "resumo": "Buquê de rosas vermelhas com coração de pelúcia e chocolates. Kit romântico com entrega em Recife.",
+    "descricao": [
+      "O Kit Romance junta um buquê de rosas vermelhas, em papel kraft com camada branca, um coração de pelúcia vermelho e chocolates.",
+      "É um presente completo para quem quer mandar mais do que flores no aniversário de namoro ou no Dia dos Namorados. O chocolate não aparece na foto: combine a opção do dia pelo WhatsApp."
+    ],
+    "flores": [
+      "Rosas vermelhas",
+      "Folhagem verde"
+    ],
+    "embalagem": "Papel kraft com camada branca translúcida",
+    "acompanha": [
+      "Coração de pelúcia",
+      "Chocolates"
+    ],
+    "ocasioes": [
+      "Namoro e casamento",
+      "Dia dos Namorados",
+      "Aniversário"
+    ],
+    "cuidados": [
+      "rosa"
+    ]
+  },
+  {
+    "slug": "mix-especial",
+    "nome": "Mix Especial",
+    "tipo": "Buquê",
+    "imagem": "mix_especial.webp",
+    "wa": "7234993009858540",
+    "alt": "Buquê Mix Especial com lírios brancos e rosa, rosas e crisântemos coloridos",
+    "resumo": "Lírios brancos e rosa, rosas em tons claros e crisântemos coloridos, com laço dourado. Buquê com entrega em Recife.",
+    "descricao": [
+      "O Mix Especial reúne lírios brancos e cor-de-rosa, rosas em tons de rosa, salmão e pink, crisântemos roxos e margaridas amarelas. São muitas flores diferentes em um buquê só.",
+      "A embalagem em tons de marrom e dourado, com laço dourado, equilibra as cores. Vai bem em aniversários, Dia das Mães e visitas."
+    ],
+    "flores": [
+      "Lírios brancos",
+      "Lírios cor-de-rosa",
+      "Rosas em tons de rosa e salmão",
+      "Crisântemos roxos",
+      "Margaridas amarelas"
+    ],
+    "embalagem": "Papel em tons de marrom e dourado com laço dourado",
+    "acompanha": [],
+    "ocasioes": [
+      "Aniversário",
+      "Dia das Mães",
+      "Homenagem e agradecimento"
+    ],
+    "cuidados": [
+      "lirio",
+      "rosa"
+    ]
+  },
+  {
+    "slug": "kit-especial-te-amo",
+    "nome": "Kit Especial Te Amo",
+    "tipo": "Kit presente",
+    "imagem": "kit_especial_te_amo.webp",
+    "wa": "31396099143370884",
+    "alt": "Kit Especial Te Amo com rosas vermelhas, Ferrero Rocher e coração de pelúcia Te Amo",
+    "resumo": "Buquê de rosas vermelhas, caixa de Ferrero Rocher e coração de pelúcia “Te Amo”. Kit pronto com entrega em Recife.",
+    "descricao": [
+      "O Kit Especial Te Amo tem três itens: um buquê de rosas vermelhas, uma caixa de Ferrero Rocher e um coração de pelúcia com a frase “Te Amo”.",
+      "Resolve o presente romântico inteiro em um pedido só: flores, chocolate e uma lembrança que fica."
+    ],
+    "flores": [
+      "Rosas vermelhas",
+      "Pequenas flores brancas"
+    ],
+    "embalagem": "Papel kraft com camada vermelha e laço vermelho",
+    "acompanha": [
+      "Caixa de Ferrero Rocher",
+      "Coração de pelúcia “Te Amo”"
+    ],
+    "ocasioes": [
+      "Namoro e casamento",
+      "Dia dos Namorados",
+      "Aniversário"
+    ],
+    "cuidados": [
+      "rosa"
+    ]
+  },
+  {
+    "slug": "mimo-girassois",
+    "antigo": "mimo-girassóis",
+    "nome": "Mimo Girassóis",
+    "tipo": "Buquê",
+    "imagem": "mimo_girassois.webp",
+    "wa": "7709494722500878",
+    "alt": "Buquê Mimo Girassóis com girassóis, mosquitinho e folhagem",
+    "resumo": "Buquê de girassóis com mosquitinho e folhagem em papel kraft. Presente leve e alegre com entrega em Recife.",
+    "descricao": [
+      "O Mimo Girassóis é um buquê de girassóis com ramos de mosquitinho e folhagem verde, em papel kraft.",
+      "É um presente leve para agradecer, animar alguém ou comemorar um aniversário sem o tom romântico das rosas vermelhas."
+    ],
+    "flores": [
+      "Girassóis",
+      "Mosquitinho (gipsofila)",
+      "Folhagem verde"
+    ],
+    "embalagem": "Papel kraft",
+    "acompanha": [],
+    "ocasioes": [
+      "Aniversário",
+      "Homenagem e agradecimento",
+      "Melhoras e apoio"
+    ],
+    "cuidados": [
+      "girassol"
+    ]
+  },
+  {
+    "slug": "cesta-romantica-com-chocolate",
+    "nome": "Cesta Romântica com Chocolate",
+    "tipo": "Cesta de flores",
+    "imagem": "cesta_romantica_com_chocolate.webp",
+    "wa": "8611511572297751",
+    "alt": "Cesta Romântica com rosas vermelhas e coração de pelúcia Você é Especial",
+    "resumo": "Cesta de vime com rosas vermelhas, coração de pelúcia “Você é Especial” e chocolates. Entrega em Recife.",
+    "descricao": [
+      "Rosas vermelhas e pequenas flores brancas montadas em cesta de vime, com um coração de pelúcia “Você é Especial” e chocolates.",
+      "A cesta já chega pronta para ficar em cima da mesa. O chocolate não aparece na foto: combine a opção do dia pelo WhatsApp."
+    ],
+    "flores": [
+      "Rosas vermelhas",
+      "Pequenas flores brancas"
+    ],
+    "embalagem": "Cesta de vime com papel kraft",
+    "acompanha": [
+      "Coração de pelúcia “Você é Especial”",
+      "Chocolates"
+    ],
+    "ocasioes": [
+      "Namoro e casamento",
+      "Dia dos Namorados",
+      "Aniversário"
+    ],
+    "cuidados": [
+      "rosa"
+    ]
+  },
+  {
+    "slug": "cesta-de-girassois-com-rosas",
+    "antigo": "cesta-de-girassóis-com-rosas",
+    "nome": "Cesta de Girassóis com Rosas",
+    "tipo": "Cesta de flores",
+    "imagem": "cesta_de_girassois_com_rosas.webp",
+    "wa": "7037970146251526",
+    "alt": "Cesta de girassóis com rosas vermelhas, flores brancas e bombons Ferrero Rocher",
+    "resumo": "Cesta de vime com girassóis, rosas vermelhas, flores brancas e bombons. Presente farto com entrega em Recife.",
+    "descricao": [
+      "Girassóis e rosas vermelhas dividem esta cesta de vime com muitas flores brancas miúdas e folhagem. Na foto, bombons Ferrero Rocher aparecem entre as flores; confirme pelo WhatsApp se estão incluídos no seu pedido.",
+      "É um arranjo largo e farto, bom para presentear uma família, uma equipe ou alguém que está fazendo aniversário."
+    ],
+    "flores": [
+      "Girassóis",
+      "Rosas vermelhas",
+      "Flores brancas miúdas",
+      "Folhagem verde"
+    ],
+    "embalagem": "Cesta de vime",
+    "acompanha": [],
+    "ocasioes": [
+      "Aniversário",
+      "Dia das Mães",
+      "Homenagem e agradecimento"
+    ],
+    "cuidados": [
+      "girassol",
+      "rosa"
+    ]
+  },
+  {
+    "slug": "cesta-mix-mimo-especial",
+    "nome": "Cesta Mix Mimo Especial",
+    "tipo": "Cesta de flores",
+    "imagem": "cesta_mix_mimo_especial.webp",
+    "wa": "26538264679122360",
+    "alt": "Cesta Mix Mimo Especial com rosas vermelhas, margaridas e flores lilás",
+    "resumo": "Cesta de vime com rosas vermelhas, margaridas em tons de cobre e lilás e eucalipto. Entrega em Recife.",
+    "descricao": [
+      "Uma cesta de vime com alça cheia de cores: rosas vermelhas, uma rosa em tom claro, margaridas em tons de cobre e lilás, crisântemos roxos, pequenas flores azuladas e eucalipto. O laço é dourado-rosado.",
+      "Tem jeito de jardim e agrada quem gosta de flores variadas. Boa pedida para Dia das Mães, avós e aniversários."
+    ],
+    "flores": [
+      "Rosas vermelhas",
+      "Rosa em tom claro",
+      "Margaridas cobre e lilás",
+      "Crisântemos roxos",
+      "Pequenas flores azuladas",
+      "Eucalipto"
+    ],
+    "embalagem": "Cesta de vime com alça e laço dourado-rosado",
+    "acompanha": [],
+    "ocasioes": [
+      "Dia das Mães",
+      "Aniversário",
+      "Homenagem e agradecimento"
+    ],
+    "cuidados": [
+      "rosa"
+    ]
+  },
+  {
+    "slug": "buque-conquista",
+    "nome": "Buquê Conquista",
+    "tipo": "Buquê",
+    "imagem": "buque_conquista.webp",
+    "wa": "25713797071600221",
+    "alt": "Buquê Conquista com muitas rosas vermelhas e embalagem de tela branca",
+    "resumo": "Buquê cheio de rosas vermelhas com folhagem e tela branca. Presente romântico com entrega em Recife.",
+    "descricao": [
+      "O Buquê Conquista é um buquê cheio de rosas vermelhas, com folhagem fina entre os botões e acabamento em tela branca.",
+      "O contraste do vermelho com o branco deixa as rosas em destaque. É para quem quer um buquê de rosas vermelhas volumoso, sem outros itens."
+    ],
+    "flores": [
+      "Rosas vermelhas",
+      "Folhagem verde"
+    ],
+    "embalagem": "Tela branca",
+    "acompanha": [],
+    "ocasioes": [
+      "Namoro e casamento",
+      "Dia dos Namorados",
+      "Aniversário"
+    ],
+    "cuidados": [
+      "rosa"
+    ]
+  },
+  {
+    "slug": "kit-rosas-e-chocolate",
+    "nome": "Kit Rosas e Chocolate",
+    "tipo": "Kit presente",
+    "imagem": "luxury_basket_joy.webp",
+    "wa": "23999065656370949",
+    "alt": "Kit Rosas e Chocolate com buquê de rosas vermelhas e sacola de chocolates",
+    "resumo": "Buquê de rosas vermelhas com chocolates para presente. Kit clássico com entrega em Recife.",
+    "descricao": [
+      "Um buquê de rosas vermelhas em papel kraft, com folhagem verde, acompanhado de chocolates para presente.",
+      "Flores com chocolate é o presente que não erra em aniversário, namoro e Dia dos Namorados. Confirme pelo WhatsApp a marca e a caixa de chocolate disponíveis no dia."
+    ],
+    "flores": [
+      "Rosas vermelhas",
+      "Folhagem verde"
+    ],
+    "embalagem": "Papel kraft com laço",
+    "acompanha": [
+      "Chocolates"
+    ],
+    "ocasioes": [
+      "Aniversário",
+      "Namoro e casamento",
+      "Dia dos Namorados"
+    ],
+    "cuidados": [
+      "rosa"
+    ]
+  },
+  {
+    "slug": "buque-lirios-rosas",
+    "nome": "Buquê Lírios com Rosas",
+    "tipo": "Buquê",
+    "imagem": "bouquet_lilies_roses.webp",
+    "wa": "7973633442695787",
+    "alt": "Buquê de lírios cor-de-rosa com rosas vermelhas em embalagem vinho",
+    "resumo": "Lírios cor-de-rosa com rosas vermelhas e eucalipto, em embalagem vinho. Buquê com entrega em Recife.",
+    "descricao": [
+      "Lírios cor-de-rosa e rosas vermelhas, com eucalipto e folhagem, em embalagem vinho com laço da mesma cor. O buquê é alto, com botões de lírio que ainda vão abrir.",
+      "Une o perfume do lírio ao romantismo da rosa vermelha. Vai bem em aniversários, celebrações e jantares a dois."
+    ],
+    "flores": [
+      "Lírios cor-de-rosa",
+      "Rosas vermelhas",
+      "Eucalipto",
+      "Folhagem verde"
+    ],
+    "embalagem": "Papel vinho e kraft com laço vinho",
+    "acompanha": [],
+    "ocasioes": [
+      "Aniversário",
+      "Namoro e casamento",
+      "Dia das Mães"
+    ],
+    "cuidados": [
+      "lirio",
+      "rosa"
+    ]
+  },
+  {
+    "slug": "buque-aniversario",
+    "nome": "Buquê Aniversário",
+    "tipo": "Buquê",
+    "imagem": "bouquet_anniversary.webp",
+    "wa": "10035827223172848",
+    "alt": "Buquê Aniversário com girassóis, lírio rosa, rosas e crisântemos em papel rosa",
+    "resumo": "Girassóis, lírio cor-de-rosa, rosas e crisântemos em papel rosa. Buquê colorido para aniversário, com entrega em Recife.",
+    "descricao": [
+      "O Buquê Aniversário é uma mistura festiva: girassóis, lírio cor-de-rosa, rosas cor-de-rosa, crisântemos roxos e lilás, margaridas brancas e folhagem.",
+      "A embalagem é em papel rosa com filete dourado. É o buquê certo para dar parabéns a mãe, amiga, esposa ou colega, porque é alegre sem ser romântico demais."
+    ],
+    "flores": [
+      "Girassóis",
+      "Lírio cor-de-rosa",
+      "Rosas cor-de-rosa",
+      "Crisântemos roxos e lilás",
+      "Margaridas brancas",
+      "Folhagem verde"
+    ],
+    "embalagem": "Papel rosa com filete dourado e laço rosa",
+    "acompanha": [],
+    "ocasioes": [
+      "Aniversário",
+      "Dia das Mães",
+      "Homenagem e agradecimento"
+    ],
+    "cuidados": [
+      "girassol",
+      "lirio",
+      "rosa"
+    ]
+  }
+]

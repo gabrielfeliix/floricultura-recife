@@ -1,0 +1,439 @@
+/* =========================================================
+   Camada visual da Floricultura Recife (vem depois de styles.css e conteudo.css).
+   Tudo sai da própria logo: letra cursiva, raminho e lírio em ouro, sobre papel escuro.
+   Para voltar ao visual anterior: git tag antes-do-visual (ver README).
+   ========================================================= */
+:root {
+    --clr-bg-main: #15110f;
+    --clr-bg-secondary: #1d1714;
+    --clr-text-light: #b8aca3;
+    --clr-vinho: #2a1014;
+    --clr-folha: #171e18;
+    --clr-papel: #f8f1e3;
+    --clr-tinta: #2a2018;
+    /* Allura chega só com a letra F (ver estilos.html): o F da Alex Brush se lê como H */
+    --font-letra: 'Allura', 'Alex Brush', 'Cormorant Garamond', cursive;
+    --fio: rgba(212, 175, 55, 0.28);
+    --suave: cubic-bezier(0.22, 0.8, 0.3, 1);
+    /* A trama do papel é a mesma em todas as seções; muda só a cor por baixo */
+    --trama: url('/images/trama.webp');
+    --estampa: url('/images/estampa.svg');
+}
+
+/* ---------- papel, tipografia e botões ---------- */
+body { background-color: var(--clr-bg-main); background-image: var(--trama); background-size: 320px; }
+h1, h2, h3, h4 { font-weight: 500; text-wrap: balance; word-break: normal; }
+p { word-break: normal; text-wrap: pretty; }
+.container { max-width: 1240px; }
+
+.section-subtitle, .hero .hero-subtitle {
+    font-family: var(--font-letra); font-size: clamp(1.9rem, 2.6vw, 2.3rem); line-height: 1.1;
+    letter-spacing: 0; text-transform: none; color: var(--clr-primary); margin-bottom: 0.4rem;
+}
+.section-title { font-size: clamp(2.1rem, 3.7vw, 3rem); line-height: 1.12; }
+.section-header { max-width: 720px; margin-bottom: 3.25rem; }
+
+/* O raminho da logo fecha o título e abre do centro para fora quando a seção aparece */
+.section-header::after {
+    content: ''; display: block; width: 210px; height: 23px; margin: 1.1rem auto 0;
+    background: url('/images/raminho.svg') center / contain no-repeat;
+}
+.section-header.animate-fade-up::after, .section-header.animate-fade-in::after { clip-path: inset(0 50%); transition: clip-path 1.3s var(--suave) 0.35s; }
+.section-header.in-view::after { clip-path: inset(0); }
+
+.btn-primary, .btn-outline { text-transform: none; letter-spacing: 0.01em; font-size: 1rem; font-weight: 500; line-height: 1.3; }
+.btn-primary { padding: 1.05rem 2rem; color: #1a1408; box-shadow: inset 0 0 0 4px var(--clr-primary), inset 0 0 0 5px rgba(26, 20, 8, 0.32); }
+.btn-primary::after { background-color: var(--clr-primary-light); }
+.btn-primary:hover { color: #1a1408; }
+.btn-outline { padding: 0.8rem 1.6rem; border-color: var(--clr-primary); }
+.btn-outline:hover, .navbar .nav-links .btn-outline:hover { background: var(--clr-primary); border-color: var(--clr-primary); color: #1a1408; }
+.btn-secondary { text-transform: none; letter-spacing: 0; font-size: 1rem; padding: 0.25rem 0; border-bottom-color: var(--fio); }
+.link-arrow { text-transform: none; letter-spacing: 0; font-size: 1.05rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--clr-primary); }
+.link-arrow:hover { color: var(--clr-primary); }
+
+/* ---------- topo ---------- */
+.navbar { padding: 1rem 0 0.5rem; }
+.logo-img { height: 116px; }
+.logo:hover { transform: none; }
+.logo:hover .logo-img { transform: scale(1.02); }
+.nav-links { gap: 2.25rem; white-space: nowrap; }
+.nav-links a:not(.btn-outline) { text-transform: none; letter-spacing: 0; font-size: 1.05rem; font-weight: 400; }
+.navbar .nav-links .btn-outline { border-color: var(--clr-primary); }
+
+/* ---------- hero ---------- */
+.hero { min-height: 0; padding: 1.25rem 0 4.5rem; overflow: hidden; overflow: clip; isolation: isolate; }
+.hero::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%);
+    background: radial-gradient(46% 62% at 74% 52%, rgba(122, 22, 36, 0.42), transparent 72%), radial-gradient(40% 50% at 8% 100%, rgba(56, 82, 63, 0.3), transparent 75%);
+}
+.hero-container { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 3.5rem; }
+.hero-content { max-width: none; overflow: visible; }
+.hero .hero-subtitle { margin-bottom: 0.9rem; }
+.hero-h1 .hero-title { font-size: clamp(3.4rem, 5.9vw, 5.2rem); line-height: 0.98; letter-spacing: -0.015em; margin-bottom: 1.5rem; }
+.hero-title em { font-family: var(--font-letra); font-style: normal; font-weight: 400; font-size: 1.12em; letter-spacing: 0; line-height: 0.8; padding-right: 0.04em; }
+.hero-text { font-size: 1.12rem; line-height: 1.65; max-width: 46ch; margin-bottom: 2rem; }
+.hero .hero-text { color: #d9cfc4; }
+.hero-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+.hero-zap { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0; font-size: 1.05rem; }
+.hero-zap svg { width: 24px; height: 24px; color: var(--clr-primary); }
+.hero-zap:hover { color: var(--clr-primary-light); }
+
+.hero-cena { position: relative; justify-self: end; width: min(100%, calc((100svh - 215px) * 0.8), 470px); min-width: 330px; }
+/* A foto ja traz a moldura e a luz que se dissolve no fundo (transparencia). A caixa tem o tamanho da
+   moldura; a imagem passa dela para os lados, para a luz terminar sem corte. Refeita por ferramentas/hero. */
+.hero-cena .hero-image-wrapper { height: auto; aspect-ratio: 840 / 1050; margin: 0; background: none !important; animation: none !important; box-shadow: none; }
+.hero-cena .hero-image { position: absolute; left: -13.095%; top: -10.476%; width: 126.19%; max-width: none; height: auto; object-fit: fill; clip-path: none; }
+
+/* etiqueta de papel amarrada na foto */
+.etiqueta {
+    position: absolute; left: -30px; bottom: 30px; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 7px 14px 8px 26px; text-align: left;
+    background: var(--trama) 0 0 / 320px, var(--clr-papel); color: #5d4c3c; font-size: 0.78rem; line-height: 1.2;
+    clip-path: polygon(13px 0, 100% 0, 100% 100%, 13px 100%, 0 50%);
+    transform: rotate(-3deg); transform-origin: 14px 50%; animation: balanco 2.4s var(--suave) 0.9s both; transition: none;
+}
+.etiqueta::before { content: ''; position: absolute; top: 50%; left: 12px; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #3a1217; box-shadow: 0 0 0 1.5px rgba(160, 122, 30, 0.7); }
+.etiqueta svg { flex: none; width: 21px; height: 21px; fill: #b98a1c; }
+.etiqueta strong { display: block; font-family: var(--font-heading); font-size: 1.12rem; font-weight: 600; line-height: 1.05; color: var(--clr-tinta); white-space: nowrap; }
+.etiqueta:hover, .etiqueta:hover strong { color: #6b4e08; }
+.etiqueta:focus-visible { outline: 2px solid #7a1f2d; outline-offset: -4px; }
+@keyframes balanco { 0% { transform: rotate(5deg); } 32% { transform: rotate(-7deg); } 58% { transform: rotate(-1.5deg); } 80% { transform: rotate(-3.8deg); } 100% { transform: rotate(-3deg); } }
+
+/* ---------- fita de cetim ---------- */
+.fita {
+    overflow: hidden; padding: 0.8rem 0; border-block: 1px solid rgba(240, 213, 125, 0.35);
+    background: linear-gradient(180deg, #4b121c 0%, #74202e 38%, #6a1a28 55%, #430f18 100%);
+}
+.fita .ticker-track { animation-duration: 70s; }
+.fita .ticker-items span { font-family: var(--font-heading); font-style: italic; font-weight: 500; font-size: 1.3rem; line-height: 1.2; letter-spacing: 0; text-transform: none; color: #f6e6bd; }
+.fita .ticker-items img { margin: 0 1.6rem; opacity: 0.9; }
+.fita:hover .ticker-track { animation-play-state: paused; }
+
+/* ---------- benefícios e produtos: verde folha, com a estampa de lírios ---------- */
+.features-bar { margin: 0; padding: 2.5rem 0 0; box-shadow: none; background: var(--trama) 0 0 / 320px, var(--clr-folha); }
+.features-container { display: grid; align-items: stretch; grid-template-columns: repeat(3, 1fr); gap: 0; padding-bottom: 2.25rem; }
+.feature-item { justify-content: center; gap: 0.9rem; }
+.feature-item + .feature-item { border-left: 1px solid var(--fio); }
+.feature-icon svg { width: 32px; height: 32px; }
+.feature-text { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 500; line-height: 1.1; letter-spacing: 0; text-transform: none; }
+
+.products-section { position: relative; isolation: isolate; background: var(--trama) 0 0 / 320px, linear-gradient(180deg, var(--clr-folha), #141a16); padding-top: 4rem; }
+.products-section::before, .testimonials-section::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--estampa) center top / 460px; opacity: 0.045; pointer-events: none; }
+.products-slider-outer { margin-top: 0; }
+.slider-page { gap: 2.75rem 2rem; }
+.product-image { margin-bottom: 1.1rem; }
+.product-info h3 { font-family: var(--font-heading); font-size: 1.55rem; font-weight: 500; line-height: 1.15; margin-bottom: 0.35rem; }
+.product-image::before { text-transform: none; content: 'Floricultura Recife'; font-family: var(--font-letra); font-size: 1.15rem; font-weight: 400; letter-spacing: 0; color: #1a1408; padding: 0.1rem 0.8rem; }
+.products-section .btn-secondary { color: var(--clr-primary-light); border-color: var(--fio); }
+.slider-controls-wrapper { margin-top: 2.5rem; }
+.slider-arrow { width: 46px; height: 46px; border: 1px solid var(--fio); border-radius: 50%; }
+.slider-arrow:hover { border-color: var(--clr-primary); }
+.slider-arrow:disabled { opacity: 0.3; }
+.ver-catalogo { text-align: center; margin-top: 2rem; }
+
+/* ---------- nossa história ---------- */
+.about-section { background: radial-gradient(50% 60% at 18% 60%, rgba(122, 22, 36, 0.2), transparent 75%); }
+.about-container { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 7rem; }
+.about-image-wrapper { margin: 0 2.5rem 3.5rem 1.25rem; box-shadow: -1.25rem 1.25rem 0 0 var(--clr-accent); }
+.about-detalhe { position: absolute; z-index: 3; right: -3.75rem; bottom: -3.5rem; width: 46%; aspect-ratio: 1; object-fit: cover; border: 9px solid var(--clr-papel); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4); }
+.about-content .section-title, .map-info .section-title { margin-bottom: 1.4rem; }
+.about-text p { font-size: 1.12rem; line-height: 1.7; color: #cfc4b9; max-width: 48ch; }
+
+/* ---------- da loja até a porta, e as perguntas ---------- */
+.home-info { position: relative; isolation: isolate; background: var(--clr-bg-secondary) var(--trama) 0 0 / 320px; }
+.home-info .section-header { max-width: 800px; margin-bottom: 1.75rem; }
+.home-info .home-texto { max-width: 47rem; font-size: 1.08rem; color: #cfc4b9; text-wrap: pretty; }
+
+/* O caminho: loja, buquê e porta em traço de ouro, ligados por um ramo que cresce de um para o outro */
+.caminho { list-style: none; padding: 0; margin: 3.25rem auto 0; max-width: 1120px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.parada { position: relative; text-align: center; padding: 0 1rem; --atraso: 0s; }
+.parada:nth-child(2) { --atraso: 0.9s; }
+.parada:nth-child(3) { --atraso: 1.8s; }
+.parada-desenho svg { display: block; width: min(100%, 236px); height: auto; margin: 0 auto 1rem; overflow: visible; }
+.parada h3 { font-size: 1.7rem; line-height: 1.15; color: var(--clr-primary); margin-bottom: 0.35rem; }
+.parada p { max-width: 29ch; margin: 0 auto; line-height: 1.6; color: #cfc4b9; text-wrap: balance; }
+.parada p a { color: var(--clr-primary-light); text-decoration: underline; text-decoration-color: var(--fio); text-underline-offset: 4px; }
+.parada p a:hover { text-decoration-color: currentColor; }
+.caminho svg { color: var(--clr-primary); }
+.caminho .t { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.02; transition: stroke-dashoffset 1.5s var(--suave) calc(var(--atraso) + 0.35s); }
+.caminho .cresceu .t { stroke-dashoffset: 0; }
+.caminho .vinho { fill: #7a1f2d; } .caminho .verde { fill: #26382c; } .caminho .papel { fill: var(--clr-papel); }
+.caminho .fundo { fill: #241c17; } .caminho .folha { fill: #5d7d62; }
+.caminho .flor { fill: #8d1b2c; } .caminho .clara { fill: #ecd6c8; } .caminho .kraft { fill: #3d2d22; }
+.parada-desenho .t { stroke-width: 1.4; }
+.caminho .petala { stroke: #e58b92; stroke-width: 1.1; }
+.caminho .clara + .petala { stroke: #b06f63; }
+.parada-desenho .cor, .parada-desenho .fundo, .parada-desenho .guirlanda, .parada-desenho circle { opacity: 0; transition: opacity 0.9s ease calc(var(--atraso) + 1s); }
+.cresceu .parada-desenho .cor, .cresceu .parada-desenho .fundo, .cresceu .parada-desenho .guirlanda, .cresceu .parada-desenho circle { opacity: 1; }
+.ramo { position: absolute; overflow: visible; pointer-events: none; }
+.ramo.deitado { left: 0; top: 52px; width: clamp(84px, 12.6vw, 172px); height: auto; transform: translateX(-50%); }
+.parada:nth-child(2) .ramo.deitado { left: 15px; }
+.ramo.em-pe { display: none; }
+.ramo .t { transition-duration: 1.2s; transition-delay: calc(var(--atraso) - 0.25s); }
+.ramo .folha { opacity: 0; transition: opacity 0.6s ease calc(var(--atraso) + 0.2s + var(--i) * 0.18s); }
+.cresceu .ramo .folha { opacity: 1; }
+/* a florzinha que faz a viagem: sai da loja, passa pelo buquê e chega na porta */
+.viajante { fill: var(--clr-papel); stroke: var(--clr-primary); stroke-width: 0.700; opacity: 0; }
+.deitado .viajante { offset-path: path('M4 60C40 26 74 30 98 52C124 78 92 92 92 66C92 36 150 34 196 56'); }
+.em-pe .viajante { offset-path: path('M30 2C8 26 12 44 30 56C48 68 52 88 30 110'); }
+.cresceu .viajante { animation: viagem 9s linear infinite; }
+.parada:nth-child(2) .viajante { animation-delay: 2.5s; }
+.parada:nth-child(3) .viajante { animation-delay: 6.4s; }
+@keyframes viagem {
+    0% { offset-distance: 0%; opacity: 0; animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1); }
+    6% { opacity: 1; } 34% { opacity: 1; }
+    40%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+.duvidas { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 5rem; align-items: start; margin-top: 6.5rem; }
+.home-info .duvidas .faq { max-width: none; margin: 0; }
+.duvidas-titulo { position: relative; }
+.faq-item h3 { font-size: 1.45rem; line-height: 1.25; }
+.faq-item summary { padding: 1.25rem 0; transition: color 0.3s ease; }
+.faq-item summary:hover { color: var(--clr-primary-light); }
+.faq-item summary:hover h3 { color: inherit; }
+.faq-item summary::after, .faq-item[open] summary::after { content: ''; flex: 0 0 16px; height: 16px; background: linear-gradient(currentColor, currentColor) center / 16px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 16px no-repeat; color: var(--clr-primary); transition: transform 0.45s var(--suave); }
+.faq-item[open] summary::after { transform: rotate(135deg); }
+.faq-item p { color: #cfc4b9; }
+@supports (interpolate-size: allow-keywords) {
+    .faq-item { interpolate-size: allow-keywords; }
+    .faq-item::details-content { height: 0; overflow: clip; transition: height 0.45s var(--suave), content-visibility 0.45s allow-discrete; }
+    .faq-item[open]::details-content { height: auto; }
+}
+
+/* rosa formada por frases: o preto do vídeo some no fundo */
+.duvidas-titulo::before { content: ''; position: absolute; z-index: -1; inset: 0 -14% -4%; background: radial-gradient(closest-side, #060403 25%, rgba(6, 4, 3, 0.75) 55%, transparent); }
+.rosa-frases { position: relative; width: min(100%, 400px); aspect-ratio: 640 / 992; margin: 0.25rem auto 0; mix-blend-mode: screen; }
+.rosa-frases video { position: absolute; inset: 0; }
+.rosa-frases video, .rosa-frases img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* ---------- depoimentos: vinho da rosa ---------- */
+.testimonials-section { position: relative; isolation: isolate; background: var(--trama) 0 0 / 320px, linear-gradient(180deg, #221013, var(--clr-vinho) 45%, #1e0f11); }
+.testimonials-section .google-reviews-container { margin-top: 0; }
+.reviews-slider-wrapper { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 70px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 70px), transparent); }
+.reviews-slider { padding-right: 70px; }
+.cartao-papel { background: var(--trama) 0 0 / 320px, var(--clr-papel); }
+.rating-info { font-size: 1rem; }
+
+/* ---------- ações sociais ---------- */
+.social-section { background: var(--trama) 0 0 / 320px, linear-gradient(180deg, #4c6654, #435b4a); }
+.social-container { max-width: 1080px; }
+.social-container .section-title { margin-bottom: 1.25rem; }
+.social-text { font-size: 1.1rem; line-height: 1.7; max-width: 62ch; margin-inline: auto; margin-bottom: 3rem; }
+.social-projects-grid { gap: 0; text-align: center; margin-bottom: 0; }
+.project-item, .project-item:hover { background: none; border: 0; border-radius: 0; padding: 0.25rem 2.25rem; transform: none; box-shadow: none; }
+.project-item + .project-item { border-left: 1px solid rgba(255, 255, 255, 0.22); }
+.project-item svg { width: 38px; height: 38px; margin: 0 auto 0.9rem; display: block; color: var(--clr-primary-light); }
+.project-item h3 { font-family: var(--font-heading); font-size: 1.6rem; font-weight: 500; line-height: 1.15; color: #fff; }
+.project-item p { font-size: 1rem; }
+.social-footer-text { font-family: var(--font-heading); font-style: italic; font-size: 1.45rem; line-height: 1.35; border: 0; padding: 0; margin-top: 3rem; }
+
+/* ---------- visita ---------- */
+.map-section { border: 0; }
+.map-container { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 5rem; }
+.map-desc { font-size: 1.1rem; line-height: 1.7; color: #cfc4b9; }
+.map-details { gap: 0; }
+.map-details .detail-item { padding: 1rem 0; border-top: 1px solid var(--fio); }
+.map-details .detail-item:last-child { border-bottom: 1px solid var(--fio); }
+.detail-icon { margin-top: 0.1rem; }
+.detail-icon svg { width: 26px; height: 26px; }
+.detail-item strong { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 500; line-height: 1.2; margin-bottom: 0.15rem; }
+.detail-item p { font-size: 1rem; line-height: 1.5; }
+a.detail-item:hover p { color: var(--clr-primary-light); }
+.map-frame { padding: 9px; border: 0; border-radius: 0; background: var(--clr-papel); }
+.map-frame iframe { border-radius: 0; filter: sepia(0.28) saturate(0.85); }
+.map-frame-wrapper { padding: 0 1.25rem 1.25rem 0; }
+.map-frame-wrapper::before { top: 1.25rem; left: 1.25rem; width: calc(100% - 1.25rem); height: calc(100% - 1.25rem); border-radius: 0; }
+
+/* ---------- rodapé ---------- */
+.footer { position: relative; overflow: hidden; overflow: clip; isolation: isolate; background: var(--trama) 0 0 / 320px, #0e0b0a; }
+.footer::before { content: ''; position: absolute; z-index: -1; right: -40px; bottom: -190px; width: 420px; aspect-ratio: 440 / 650; background: url('/images/lirio.svg') center / contain no-repeat; opacity: 0.11; transform: rotate(8deg); }
+.footer { padding-top: 4.5rem; }
+.footer-colunas { display: grid; grid-template-columns: minmax(0, 1.500fr) max-content max-content max-content; gap: 3rem clamp(2.5rem, 5.5vw, 5.5rem); padding-bottom: 3.5rem; }
+.footer-brand h2 { font-family: var(--font-heading); font-size: 2.2rem; line-height: 1.1; margin-bottom: 1rem; }
+.footer-brand p { font-size: 1rem; line-height: 1.65; color: rgba(255, 255, 255, 0.72); max-width: 32ch; }
+.footer-redes { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+.footer-redes a { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--fio); color: var(--clr-primary); transition: border-color 0.3s ease, color 0.3s ease; }
+.footer-redes a:hover { border-color: var(--clr-primary); color: var(--clr-primary-light); }
+.footer-redes svg { width: 22px; height: 22px; }
+.footer-links-title { font-family: var(--font-letra); font-size: 1.9rem; line-height: 1.16; letter-spacing: 0; text-transform: none; text-align: left; color: var(--clr-primary); margin-bottom: 0.8rem; font-weight: 400; }
+.footer-coluna ul { list-style: none; padding: 0; margin: 0; }
+.footer-coluna li a { display: block; padding: 0.36rem 0; }
+.footer-coluna a, .footer-coluna p, .footer-coluna address { font-style: normal; font-size: 1rem; line-height: 1.6; color: rgba(255, 255, 255, 0.8); }
+.footer-coluna a { transition: color 0.3s ease; }
+.footer-coluna a:hover { color: var(--clr-primary-light); }
+.footer-contato address { padding-top: 0.36rem; }
+.footer-contato p { margin: 0.8rem 0 1.25rem; }
+.footer-coluna .footer-zap { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1.25rem; background: var(--clr-primary); color: #1a1408; font-weight: 500; transition: background-color 0.3s ease; }
+.footer-coluna .footer-zap:hover { background: var(--clr-primary-light); color: #1a1408; }
+.footer-coluna .footer-zap { white-space: nowrap; }
+.footer-zap svg { width: 21px; height: 21px; }
+.footer-bottom { padding-top: 1.5rem; border-top-color: var(--fio); font-size: 0.92rem; color: rgba(255, 255, 255, 0.6); }
+
+/* ---------- páginas internas ---------- */
+.product-detail-title, .pagina-topo h1 { font-weight: 500; }
+.product-category { font-family: var(--font-letra); font-size: 1.8rem; line-height: 1; letter-spacing: 0; text-transform: none; color: var(--clr-primary); font-weight: 400; }
+.back-link { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+
+/* ---------- tablet e celular ---------- */
+@media (max-width: 1180px) {
+    .footer-colunas { grid-template-columns: repeat(3, max-content); justify-content: space-between; gap: 2.75rem 1.5rem; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-brand p { max-width: 52ch; }
+}
+@media (max-width: 992px) {
+    .nav-links { gap: 1.4rem; }
+    .hero-container { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; padding-top: 0.5rem; }
+    .hero-content .btn-primary { margin: 0; }
+    .hero-acoes { justify-content: center; }
+    .hero-cena { justify-self: center; width: min(82%, 440px); min-width: 0; }
+    .about-container, .duvidas, .map-container { grid-template-columns: minmax(0, 1fr); }
+    .about-container { gap: 3rem; }
+    .about-image-wrapper { max-width: 520px; }
+    .duvidas { gap: 1.5rem; margin-top: 4.5rem; }
+    .duvidas-titulo { text-align: center; }
+    .rosa-frases { width: min(74%, 290px); margin: 0.25rem auto 0; }
+    .home-info .duvidas .faq { margin-top: 0; }
+    .map-frame-wrapper { max-width: none; margin: 0; }
+}
+@media (max-width: 768px) {
+    .nav-links { gap: 2.2rem; }
+    .navbar { padding: 0.75rem 0 0.25rem; }
+    .nav-container { justify-content: space-between; padding: 0 5%; }
+    .logo { width: auto; margin: 0; transform: none; }
+    .logo:hover { transform: none; }
+    .logo-img { width: auto; max-width: none; height: 104px; object-fit: contain; }
+    .nav-links a:not(.btn-outline) { font-family: var(--font-heading); font-size: 2rem !important; letter-spacing: 0 !important; }
+    .features-container { grid-template-columns: repeat(3, 1fr); padding-bottom: 1.5rem; }
+    .feature-item { flex-direction: column; gap: 0.5rem; padding: 0 0.5rem; justify-content: flex-start; }
+    .feature-text { font-size: 1.15rem; line-height: 1.15; }
+    .social-projects-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .project-item, .project-item:hover { padding: 1.75rem 0; }
+    .project-item + .project-item { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+    /* o caminho vira vertical: o ramo desce de uma parada para a outra */
+    .caminho { grid-template-columns: minmax(0, 1fr); margin-top: 2.5rem; }
+    .parada { padding: 0; --atraso: 0s !important; }
+    .parada + .parada { padding-top: 136px; }
+    .parada + .parada .parada-desenho { --atraso: 0.7s; }
+    .parada-desenho svg { width: 200px; margin-bottom: 0.75rem; }
+    .parada p { max-width: 32ch; }
+    .ramo.deitado { display: none; }
+    .ramo.em-pe { display: block; left: 50%; top: 14px; width: 60px; height: 112px; margin-left: -30px; }
+    .parada:nth-child(n) .viajante { animation-delay: 1.8s; animation-duration: 7s; }
+    /* rodapé: tudo no centro, com as duas listas lado a lado */
+    .footer-colunas { grid-template-columns: auto auto; justify-content: space-around; gap: 2.5rem 0.75rem; padding-bottom: 2.25rem; text-align: center; }
+    .footer-brand, .footer-contato { grid-column: 1 / -1; }
+    .footer-brand p { margin-inline: auto; max-width: 34ch; }
+    .footer-redes { justify-content: center; }
+    .footer-links-title { text-align: center; font-size: 1.75rem; margin-bottom: 0.4rem; }
+    .footer-coluna li a { padding: 0.65rem 0; font-size: 0.96rem; }
+    /* área de toque de 44 px sem mexer no desenho */
+    .nav-toggle::before { content: ''; position: absolute; inset: -13px -9px; }
+    .btn-secondary, .link-arrow { position: relative; }
+    .btn-secondary::before, .link-arrow::before { content: ''; position: absolute; inset: -7px 0; }
+}
+@media (max-width: 480px) {
+    .container { padding: 0 5%; }
+    .logo { margin: 0; transform: none; }
+    .logo-img { width: auto; max-width: none; height: 98px; object-fit: contain; }
+    .section { padding: 4.25rem 0; }
+    .section-title { font-size: 2.05rem; }
+    .section-subtitle { font-size: 1.8rem; }
+    .hero .hero-subtitle { font-size: clamp(1.45rem, 7vw, 1.75rem); }
+    .section-header { margin-bottom: 2.25rem; }
+    .hero { padding: 1rem 0 3.25rem; }
+    .hero .hero-subtitle { margin-bottom: 0.6rem; }
+    .hero-h1 .hero-title { font-size: clamp(2.7rem, 12.6vw, 3.3rem); line-height: 1; margin-bottom: 1.1rem; }
+    .hero-text { font-size: 1.05rem; margin-bottom: 1.6rem; }
+    .hero-content .btn-primary { padding: 1.05rem 1.75rem; }
+    .hero-acoes { gap: 0.75rem 1.5rem; }
+    .hero-cena { width: 80%; margin-left: 8%; }
+    .hero-cena .hero-image-wrapper { height: auto; }
+    .etiqueta { left: -30px; bottom: 20px; }
+    .fita { padding: 0.6rem 0; }
+    .fita .ticker-items span { font-size: 1.15rem; }
+    .fita .ticker-items img { margin: 0 1.1rem; }
+    .features-bar { margin: 0; padding: 1.9rem 0 0; }
+    .products-section { padding-top: 2.75rem; }
+    .products-slider-outer { margin-top: 0; }
+    .product-info h3 { font-size: 1.3rem; }
+    .product-info .btn-secondary { font-size: 0.95rem; }
+    .about-image-wrapper { margin: 0 1.25rem 2.5rem 0.9rem; box-shadow: -0.9rem 0.9rem 0 0 var(--clr-accent); }
+    .about-detalhe { right: -1.25rem; bottom: -2.5rem; border-width: 7px; }
+    .about-text p, .map-desc, .social-text { font-size: 1.05rem; }
+    .faq-item h3 { font-size: 1.3rem; }
+    .project-item h3 { font-size: 1.5rem; }
+    .project-item p, .detail-item p { font-size: 1rem; }
+    .social-footer-text { font-size: 1.3rem; margin-top: 1rem; }
+    .reviews-slider-wrapper { -webkit-mask-image: none; mask-image: none; margin-right: -5vw; }
+}
+@media (max-width: 359px) { .footer-colunas { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) {
+    .etiqueta, .fita .ticker-track { animation: none; }
+    .section-header::after { clip-path: none !important; transition: none !important; }
+    .faq-item summary::after { transition: none; }
+    .caminho .t { stroke-dashoffset: 0; transition: none; }
+    .parada-desenho .cor, .parada-desenho .fundo, .parada-desenho .guirlanda, .parada-desenho circle, .ramo .folha { opacity: 1; transition: none; }
+    .cresceu .viajante { animation: none; }
+}
+@media (scripting: none) {
+    .section-header::after { clip-path: none !important; }
+    .caminho .t { stroke-dashoffset: 0; }
+    .parada-desenho .cor, .parada-desenho .fundo, .parada-desenho .guirlanda, .parada-desenho circle, .ramo .folha { opacity: 1; }
+}
+
+/* ---------- mapa desenhado (celular e tablet): cresce para os lados, nunca encolhe ---------- */
+.mapa-desenho, .mapa-credito, .acoes-controles { display: none; }
+@media (max-width: 992px) {
+    .map-frame iframe { display: none; }
+    .mapa-desenho { position: relative; display: block; height: clamp(330px, 56vw, 440px); overflow: hidden; background: #f4ebd9; color: #4a3b2a; }
+    .mapa-folha { position: absolute; left: 50%; top: 54%; width: 960px; height: 640px; margin: -320px 0 0 -480px; }
+    .mapa-folha img { display: block; width: 960px; height: 640px; max-width: none; }
+    .mapa-folha i { position: absolute; white-space: nowrap; font: 500 11px/1 var(--font-body); color: #6f604b; transform: translate(-50%, -50%) rotate(var(--r)); text-shadow: 0 0 2px #fffdf7, 0 0 2px #fffdf7, 0 0 3px #fffdf7; }
+    .mapa-folha .forte { color: #5a4414; text-shadow: 0 0 2px #f3dc9b, 0 0 2px #f3dc9b, 0 0 3px #f3dc9b; }
+    .mapa-folha .agua { color: #274b44; text-shadow: none; }
+    .mapa-folha .lugar { font: 600 1.1rem/1 var(--font-heading); color: #6b4e08; text-shadow: none; }
+    .mapa-pino { position: absolute; left: 50%; top: 54%; width: 44px; margin: -57px 0 0 -22px; filter: drop-shadow(0 5px 5px rgba(60, 20, 20, 0.35)); }
+    .mapa-pino svg { display: block; width: 100%; }
+    .mapa-pino .gota { fill: #7c1f2b; }
+    .mapa-pino .flor { fill: #f8f1e3; }
+    .mapa-pino .miolo { fill: var(--clr-primary); }
+    .mapa-abrir { position: absolute; left: 10px; top: 10px; padding: 0.65rem 0.95rem; background: #fffdf7; font: 500 0.92rem/1.2 var(--font-body); color: #2a2018; box-shadow: 0 3px 10px rgba(60, 40, 20, 0.2); }
+    .mapa-credito { position: absolute; right: 9px; bottom: 9px; display: block; padding: 0.3rem 0.5rem; background: rgba(255, 253, 247, 0.85); font: 400 11px/1.2 var(--font-body); color: #4a3b2a; }
+}
+
+/* ---------- acoes sociais no celular: cartoes que passam ---------- */
+@media (max-width: 768px) {
+    .social-section { overflow: clip; }
+    .social-text { margin-bottom: 2rem; }
+    .social-projects-grid { display: flex; gap: 0.9rem; margin-inline: calc(50% - 50vw); padding: 0.5rem 0 1.25rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .social-projects-grid::-webkit-scrollbar { display: none; }
+    .project-item, .project-item:hover { position: relative; flex: 0 0 min(78vw, 340px); scroll-snap-align: center; display: flex; flex-direction: column; justify-content: center; min-height: 250px; padding: 2rem 1.6rem; background: var(--trama) 0 0 / 320px, var(--clr-papel); color: #2a2018; box-shadow: 0 10px 22px rgba(20, 30, 20, 0.28); }
+    .project-item + .project-item { border: 0; }
+    .project-item::before { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(160, 122, 30, 0.45); pointer-events: none; }
+    .project-item svg { width: 46px; height: 46px; color: #8f6a12; }
+    .project-item h3 { font-size: 1.65rem; color: #2a2018; }
+    .project-item p { font-size: 1.05rem; line-height: 1.5; color: #574836; }
+    .acoes-controles { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 0.25rem; }
+    .acoes-controles .slider-arrow { color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+    .acoes-pontos { display: flex; }
+    .acoes-pontos button { width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+    .acoes-pontos button::before { content: ''; width: 9px; height: 9px; border-radius: 9px; background: rgba(255, 255, 255, 0.45); transition: width 0.4s ease, background-color 0.4s ease; }
+    .acoes-pontos button[aria-current]::before { width: 28px; background: var(--clr-primary-light); }
+    .social-footer-text { margin-top: 1.75rem; }
+}
+@media (min-width: 769px) { .project-item.copia { display: none; } .copia + .project-item:not(.copia) { border-left: 0; } }
+@media (max-width: 600px) { .mapa-folha .largo { display: none; } }
+
+/* ---------- setas dos depoimentos ---------- */
+.depoimentos-setas { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.25rem; }
+.reviews-slider { scrollbar-width: none; padding-bottom: 1rem; }
+.reviews-slider::-webkit-scrollbar { display: none; }
+.cartao-foto { background: #3b1a20; }
+
+/* ---------- WhatsApp flutuante, em todas as paginas ---------- */
+.zap-flutuante { position: fixed; right: calc(22px + env(safe-area-inset-right, 0px)); bottom: calc(22px + env(safe-area-inset-bottom, 0px)); z-index: 90; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); transition: transform 0.3s ease, background-color 0.3s ease; }
+.zap-flutuante svg { width: 34px; height: 34px; }
+.zap-flutuante:hover { transform: scale(1.07); background: #1fbe5a; color: #fff; }
+.zap-flutuante:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 768px) { .zap-flutuante { right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 58px; height: 58px; } .footer-bottom { padding-bottom: 72px; } }
+@media print { .zap-flutuante { display: none; } }
